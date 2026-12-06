@@ -19,9 +19,11 @@ const svgData = (src: string) =>
 const refs = (rs: EvidenceRef[]) =>
   rs.length ? rs.map((r) => `<code>${r.evidenceId}#${r.sectionId}</code>`).join(' ') : '<span class="nr">出典なし</span>';
 const list = (xs: string[]) => (xs.length ? `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<span class="nr">記録なし</span>');
+const stripTags = (h: string) => h.replace(/<[^>]+>/g, '');
+// 表はスマホ幅でカード形式に切り替える（各セルに見出しを data-label で持たせる）
 const tbl = (head: string[], rows: string[][]) =>
-  `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`)
+  `<table class="cards"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c, i) => `<td data-label="${esc(stripTags(head[i] ?? ''))}">${c}</td>`).join('')}</tr>`)
     .join('')}</tbody></table>`;
 const val = (c: Condition) =>
   c.value === null ? `<span class="nr">${L.conditionStateLabel[c.state]}</span>` : `${esc(c.value)}${c.unit ? ` ${esc(c.unit)}` : ''}`;
@@ -52,8 +54,7 @@ sections.push(`
 <li><strong>図</strong>：工程模式図・教材図が、加工段階の変化や現象の説明として違和感がないか（実寸ではない前提）。</li>
 </ol>
 <h3>仕様書からの補足・解釈した箇所</h3>
-<table><thead><tr><th>#</th><th>箇所</th><th>内容</th><th>理由</th></tr></thead><tbody>
-${[
+${tbl(['#', '箇所', '内容', '理由'], [
   ['案件A 設計方針 A-P03', '「工程数の増加より仕上げ形状の安定を優先」をトレードオフとして案件の設計方針欄にも表示（種別：トレードオフ／A-I02での判断）', '4.3節「設計方針・トレードオフ」の分類に合わせた。A-D03の判断が出典'],
   ['案件B 設計方針', '7.2節の1文を「搬送時の支持を重視（B-P01）」「複数曲げ部の形状変化を重視（B-P02）」の2件に分割', '方針ごとに関連する工程・リスクへリンクするため（S02の要件）'],
   ['設計前提の項目', '製品公差（具体値）・詳細材質・量産での確認などを「未記録」の項目として明示的に追加', '条件差比較（S07）で「比較不能」を示すため。値は作っていない'],
@@ -69,10 +70,7 @@ ${[
   ['部位', 'A-EDGE（抜き端部）、A-BEND（曲げ部）、A-CARRIER（キャリア連結部）、B-SPRING（ばね部）、B-HOLD（保持部）の5部位に限定', '7.3節の例をそのまま採用。接触部などは追加していない'],
   ['教材の表紙', '各模擬教材に p.1（表紙）を追加', 'スライド資料らしさのため。参照はp.2以降のみ'],
   ['検索辞書', '19グループの同義語辞書を作成（例：スプリングバック↔角度戻り・角度ずれ）', '9.2節の例を拡張。完全同義ではなく検索拡張として扱う'],
-]
-  .map((r, i) => `<tr><td>${i + 1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`)
-  .join('')}
-</tbody></table>
+].map((r, i) => [String(i + 1), ...r]))}
 <h3>件数</h3>
 ${tbl(['案件', '工程', '部位', 'リスク', '検討課題', 'トピック', '指針', '資料（案件8＋教材3）', '図'], [[
   String(dataset.projects.length), String(dataset.stages.length), String(dataset.parts.length), String(dataset.risks.length),
@@ -270,6 +268,45 @@ figcaption{font-size:11px;color:var(--sub)}
 .evdoc .doc{padding:0 12px 8px}
 ${docCss}
 .doc section:target{box-shadow:none}
+header.top nav{display:flex;gap:4px 12px;flex-wrap:wrap}
+header.top nav a{margin-right:0;white-space:nowrap}
+img{max-width:100%}
+main>section,.issue,.topic,.evdoc{scroll-margin-top:96px}
+.doc table{display:block;overflow-x:auto}
+@media (max-width:900px){
+  .two{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr;gap:4px}
+  .figgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+@media (max-width:700px){
+  body{font-size:14px}
+  header.top{padding:6px 12px;gap:4px}
+  header.top nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  header.top nav a{font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:999px}
+  .banner-top{padding:4px 12px}
+  main{padding:8px 8px 48px}
+  main>section{padding:12px;border-radius:8px;margin:10px 0}
+  h2{font-size:16px}
+  h3 small,h4 small{display:block}
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:100%}
+  table.cards thead{display:none}
+  table.cards{border:0;font-size:13px}
+  table.cards tr{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:6px 10px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  table.cards td{border:0;border-bottom:1px dashed var(--line);padding:5px 0;display:grid;grid-template-columns:6.5em 1fr;gap:8px;overflow-wrap:anywhere}
+  table.cards td:last-child{border-bottom:0}
+  table.cards td::before{content:attr(data-label);font-weight:600;color:var(--sub);font-size:12px}
+  table.cards td:first-child{font-weight:600}
+  .evdoc .doc{padding:0 8px 8px}
+  .doc section{padding:10px}
+  .doc .slide-body{grid-template-columns:1fr}
+  .doc figure{max-width:none}
+  .doc th{white-space:normal}
+  .evmeta{font-size:11px;overflow-wrap:anywhere}
+  .mk{font-size:8px}
+  table.cards td:empty{display:none}
+  .doc .slide{min-height:0}
+  .doc .cover{padding:16px 10px}
+}
 </style></head>
 <body>
 <div class="banner-top">架空のデモデータです。実在の設計・実測・実解析・社内基準ではありません。生成：npm run review:data</div>
