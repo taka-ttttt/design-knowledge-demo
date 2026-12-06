@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="工程分割：一括曲げと予備＋仕上げ曲げ">
+<title>工程分割：一括曲げと予備＋仕上げ曲げ</title>
+<rect x="0" y="0" width="320" height="200" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">工程分割：一括曲げ（上）と予備＋仕上げ曲げ（下）</text>
+<polyline points="30,70 80,70" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="92" y1="66" x2="200" y2="66" stroke="#334155" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="146" y="58" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">1工程で最終形状</text>
+<polyline points="220,70 262,70 262,30" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="30,160 80,160" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="92" y1="156" x2="122" y2="156" stroke="#334155" stroke-width="1.2" marker-end="url(#ah)"/>
+<polyline points="132,160 160,160 180,140" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="156" y="176" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">中間形状</text>
+<line x1="192" y1="156" x2="214" y2="156" stroke="#334155" stroke-width="1.2" marker-end="url(#ah)"/>
+<polyline points="220,160 262,160 262,120" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="10" y="194" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">変形配分・中間形状・工程数のトレードオフ。分割を常に推奨しない（架空教材）</text>
+</svg>

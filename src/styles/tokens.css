@@ -1,0 +1,56 @@
+/* デザイントークン（全ページ共通）。ライトテーマ・ニュートラル＋1つの主アクセント（仕様書 10.1） */
+:root {
+  /* 色：ニュートラル */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;
+  /* 主アクセント */
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4ed8;
+  --color-accent-soft: #eff6ff;
+  /* 意味のある状態に限定（色だけで伝えない：必ず記号・文言を併記） */
+  --color-caution: #b45309;
+  --color-caution-soft: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-ok: #047857;
+  --color-ok-soft: #ecfdf5;
+  /* 知識・案件の識別色（バッジ用。状態色とは別） */
+  --color-kind-topic: #7c3aed;
+  --color-kind-guideline: #0f766e;
+  --color-kind-case: #334155;
+
+  /* 文字 */
+  --font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --leading: 1.6;
+
+  /* 余白（4px 基準） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* 角丸・罫線・影・フォーカス */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+
+  --header-height: 52px;
+  --content-max: 1360px;
+}

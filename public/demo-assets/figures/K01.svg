@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="スプリングバック：負荷時と除荷後の曲げ形状">
+<title>スプリングバック：負荷時と除荷後の曲げ形状</title>
+<rect x="0" y="0" width="320" height="200" fill="#ffffff"/>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">スプリングバック：負荷時（実線）と除荷後（破線）</text>
+<polyline points="40,160 160,160 160,50" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="160,160 196,54" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 160 100 A 60 60 0 0 1 180 103" fill="none" stroke="#b45309" stroke-width="1.2"/>
+<text x="124" y="44" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">負荷時</text>
+<text x="200" y="50" font-size="9" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">除荷後（弾性回復で開く）</text>
+<text x="10" y="194" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">着目因子：材料特性・板厚・曲げ形状（架空教材の概略）</text>
+</svg>

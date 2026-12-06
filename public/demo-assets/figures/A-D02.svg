@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="案件A 一括曲げと予備＋仕上げ曲げの比較">
+<title>案件A 一括曲げと予備＋仕上げ曲げの比較</title>
+<rect x="0" y="0" width="320" height="200" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">一括曲げ（案1）と予備＋仕上げ曲げ（案2）の工程比較（側面）</text>
+<text x="10" y="44" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">案1 一括曲げ</text>
+<polyline points="30,80 90,80" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="100" y1="76" x2="140" y2="76" stroke="#334155" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="120" y="68" font-size="7" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">1工程</text>
+<polyline points="230,80 262,80 262,40" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="10" y="112" font-size="8" fill="#e2e8f0" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">──────────────────────────────</text>
+<text x="10" y="134" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">案2 予備＋仕上げ曲げ</text>
+<polyline points="30,172 90,172" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="100" y1="168" x2="130" y2="168" stroke="#334155" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="115" y="160" font-size="7" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">予備</text>
+<polyline points="140,172 172,172 192,152" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="200" y1="168" x2="226" y2="168" stroke="#334155" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="213" y="160" font-size="7" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">仕上げ</text>
+<polyline points="230,172 262,172 262,132" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="44" font-size="8" fill="#64748b" text-anchor="end" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">工程数：少</text>
+<text x="310" y="134" font-size="8" fill="#64748b" text-anchor="end" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">工程数：多</text>
+</svg>

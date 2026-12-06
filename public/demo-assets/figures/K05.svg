@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="キャリア保持・支持と切離し後の状態">
+<title>キャリア保持・支持と切離し後の状態</title>
+<rect x="0" y="0" width="320" height="200" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">キャリア保持・支持：保持時（上）と切離し後（下）</text>
+<rect x="30" y="80" width="260" height="16" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<text x="36" y="76" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">キャリア</text>
+<rect x="64" y="56" width="12" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<rect x="144" y="56" width="12" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<rect x="224" y="56" width="12" height="24" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="70,98 65,108 75,108" fill="#2563eb"/>
+<polygon points="150,98 145,108 155,108" fill="#2563eb"/>
+<polygon points="230,98 225,108 235,108" fill="#2563eb"/>
+<text x="250" y="112" font-size="8" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">支持（概念）</text>
+<line x1="150" y1="120" x2="150" y2="140" stroke="#334155" stroke-width="1.2" marker-end="url(#ah)"/>
+<rect x="30" y="170" width="260" height="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 2"/>
+<rect x="144" y="146" width="12" height="24" fill="#e2e8f0" stroke="#b45309" stroke-dasharray="3 2" transform="rotate(14 150 158)"/>
+<text x="166" y="156" font-size="8" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">拘束がなくなり姿勢が変わり得る</text>
+<text x="10" y="194" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">保持や支持の状態は拘束と変形に関係し得る（架空教材の概略）</text>
+</svg>

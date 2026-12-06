@@ -1,0 +1,30 @@
+:root{--fg:#1e293b;--sub:#64748b;--line:#e2e8f0;--accent:#2563eb;--warn:#b45309;--bg:#fff;--hl:#eff6ff}
+*{box-sizing:border-box}
+body.doc{margin:0;padding:0 24px 48px;font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:14px;line-height:1.7}
+.banner{position:sticky;top:0;z-index:1;margin:0 -24px 16px;padding:6px 24px;background:#fef3c7;color:#78350f;font-size:12px;border-bottom:1px solid #fcd34d}
+h1{font-size:20px;margin:4px 0 12px}
+h2{font-size:16px;margin:0 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+h3{font-size:13px;margin:12px 0 4px;color:var(--sub)}
+.docmeta{margin:0;color:var(--sub);font-size:12px}
+.docid{font-weight:700;color:var(--fg)}
+.sid{font-weight:400;font-size:11px;color:var(--sub);font-family:ui-monospace,monospace}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:600;white-space:nowrap}
+table.meta th{width:9em}
+section{margin:16px 0;padding:12px 16px;border:1px solid var(--line);border-radius:6px;scroll-margin-top:48px}
+section:target,section.is-target{border-color:var(--accent);background:var(--hl);box-shadow:0 0 0 2px rgba(37,99,235,.25)}
+figure{margin:8px 0;max-width:420px}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+figcaption{font-size:11px;color:var(--sub)}
+.figrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.figrow figure{max-width:none}
+.nr{display:inline-block;padding:0 6px;border:1px dashed var(--sub);border-radius:3px;font-size:12px;color:var(--sub);background:#f8fafc}
+.caution{color:var(--warn);font-size:13px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin:4px 0 8px}
+.flow span:nth-child(odd){padding:2px 8px;border:1px solid var(--line);border-radius:4px;background:#f8fafc}
+.slide{aspect-ratio:auto;min-height:280px}
+.slide .page{margin:0;font-size:12px;color:var(--sub)}
+.slide-body{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.cover{display:flex;flex-direction:column;justify-content:center}
+@media (max-width:760px){.slide-body{grid-template-columns:1fr}}

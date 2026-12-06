@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="案件B ばね部の角度ずれ（概念）">
+<title>案件B ばね部の角度ずれ（概念）</title>
+<rect x="0" y="0" width="320" height="200" fill="#ffffff"/>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">第1曲げ後のばね部角度のずれ（概念図・測定値ではない）</text>
+<polyline points="40,160 150,160 220,60" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="150,160 240,90" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
+<path d="M 200 89 A 70 70 0 0 1 214 107" fill="none" stroke="#b45309" stroke-width="1.2"/>
+<text x="226" y="56" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">狙いの角度（実線）</text>
+<text x="244" y="96" font-size="8" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">第1曲げ後（破線）</text>
+<text x="222" y="112" font-size="8" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">角度ずれ</text>
+<text x="90" y="178" font-size="8" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">基部</text>
+<text x="10" y="194" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">スプリングバックは原因仮説（原因確定ではない）</text>
+</svg>

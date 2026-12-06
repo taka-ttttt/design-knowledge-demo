@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="曲げ割れ：曲げ部の引張側と抜き端面">
+<title>曲げ割れ：曲げ部の引張側と抜き端面</title>
+<rect x="0" y="0" width="320" height="200" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">曲げ割れ：曲げ外側の引張と端面の位置</text>
+<path d="M 40 150 L 140 150 A 40 40 0 0 0 180 110 L 180 40" fill="none" stroke="#334155" stroke-width="14" stroke-linejoin="round"/>
+<path d="M 40 150 L 140 150 A 40 40 0 0 0 180 110 L 180 40" fill="none" stroke="#e2e8f0" stroke-width="11" stroke-linejoin="round"/>
+<line x1="188" y1="150" x2="214" y2="168" stroke="#b45309" stroke-width="1.2" marker-end="url(#ah)"/>
+<line x1="172" y1="160" x2="196" y2="184" stroke="#b45309" stroke-width="1.2" marker-end="url(#ah)"/>
+<text x="218" y="168" font-size="8" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">外側：引張</text>
+<text x="110" y="132" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">内側：圧縮</text>
+<path d="M 176 152 l 4 -4 l 2 5 l 4 -4" fill="none" stroke="#b45309" stroke-width="1.5"/>
+<text x="196" y="120" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">曲げ外側の抜き端面の位置</text>
+<text x="196" y="132" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">（端面状態が関係し得る）</text>
+<text x="10" y="194" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">割れには引張変形・材料・形状・端面状態が関係し得る（架空教材の概略）</text>
+</svg>
