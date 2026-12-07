@@ -1,9 +1,9 @@
 import { createBrowserRouter, createHashRouter, Navigate, type RouteObject } from 'react-router-dom';
-import { Layout } from './Layout';
-import { NotFoundPage } from '../pages/NotFoundPage';
-import { PlaceholderPage } from '../pages/PlaceholderPage';
-import { ProjectDetailPage } from '../pages/ProjectDetailPage';
-import { ProjectsPage } from '../pages/ProjectsPage';
+import { Layout } from '@/app/Layout';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+import { PlaceholderPage } from '@/pages/PlaceholderPage';
+import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
+import { ProjectsPage } from '@/pages/ProjectsPage';
 
 /*
  * ルーティング（仕様書 11.4）。初期ルートは案件一覧。

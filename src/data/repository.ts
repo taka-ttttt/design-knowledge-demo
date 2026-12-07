@@ -421,3 +421,8 @@ export function getRiskEvidenceStages(riskId: string): EvidenceStage[] {
   for (const i of getIssuesForRisk(riskId)) for (const e of i.evaluations) stagesFound.add(e.evidenceStage);
   return [...stagesFound].sort();
 }
+
+/** 案件の検討課題（ID順） */
+export function getProjectIssues(projectId: string): Issue[] {
+  return dataset.issues.filter((i) => i.projectId === projectId);
+}

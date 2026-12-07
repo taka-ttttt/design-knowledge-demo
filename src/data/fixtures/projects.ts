@@ -142,6 +142,45 @@ export const projects: Project[] = [
     focusQualities: ['曲げ角度', '接触部位置', '曲げ部の健全性'],
     verificationSummary: 'CAE（A-I01）・試作（A-I02）・設計検討のみ（A-I03）が混在。量産確認の記録なし。',
     figureIds: ['FIG-A-PRODUCT'],
+    background: {
+      application: '小型機器の基板に実装し、相手側の平板端子に押し当てて導通させる信号用の接触端子（架空）。',
+      usage: '基部を基板にはんだ付けして固定し、基部から直角に立ち上がった接触部の面で、横から差し込まれる相手端子を受ける。基板実装後は接触部の位置を調整できない。',
+      targetShape: {
+        summary: '平らな基部の一端から、幅の狭い接触部が90°に立ち上がるL字形状。接触部の側面の抜き端が曲げ線まで達しており、曲げの外側に抜き端面がかかる。',
+        figureId: 'FIG-A-TARGET',
+        features: [
+          { label: '基部', value: '幅 2.5 mm × 長さ 2.0 mm', note: '基板への取付面' },
+          { label: '接触部', value: '幅 1.5 mm × 高さ 2.3 mm', note: '基部の取付面から接触部の先端まで' },
+          { label: '曲げ角度', value: '90°', partId: 'A-BEND' },
+          { label: '曲げ内側R', value: '0.2 mm（板厚相当）', partId: 'A-BEND' },
+          { label: '抜き端部の位置', value: '曲げ線に接する', partId: 'A-EDGE', note: '接触部の側面の抜き端が、曲げ部の外側にかかる' },
+          { label: '板厚', value: '0.2 mm' },
+        ],
+      },
+      requirements: [
+        {
+          id: 'A-REQ1', item: '接触部の曲げ角度', target: '90°（公差の具体値は記録なし）',
+          why: '角度がずれると接触部の面が傾き、相手端子が当たる位置と押し当て量が変わる。接触の安定に直結する。',
+          partIds: ['A-BEND'], riskIds: ['A-R02'], conditionIds: ['A-C-TOL'],
+        },
+        {
+          id: 'A-REQ2', item: '接触部の位置', target: '取付面から先端まで 2.3 mm、倒れなし',
+          why: '基板実装後には調整できないため、プレス加工後の形状で相手端子との接触位置が決まる。',
+          partIds: ['A-BEND'], riskIds: ['A-R02', 'A-R03'], conditionIds: ['A-C-TOL'],
+        },
+        {
+          id: 'A-REQ3', item: '曲げ部の健全性', target: '曲げ部の外側に割れ・亀裂がないこと',
+          why: '曲げ部は電流の通り道で、使用中は接触の押し当てによる力も繰り返しかかる。割れは導通不良や破断の起点になる。',
+          partIds: ['A-BEND', 'A-EDGE'], riskIds: ['A-R01'], conditionIds: [],
+        },
+      ],
+      challenges: [
+        '接触部の側面の抜き端が曲げ線まで達しているため、抜きで生じた端面の状態が、そのまま曲げ部の外側に持ち込まれる。',
+        '板厚0.2 mmの薄板で90°を安定して出す必要があり、曲げ部の局所的な変形が角度と接触部の位置の両方に表れる。',
+        '最後にキャリアから切り離すと、それまでキャリアで拘束されていた端子の姿勢が変わりうる。',
+      ],
+      sourceRefs: [ref('A-D00', 'background')],
+    },
     conditions: projectAConditions,
     policies: [
       {
@@ -185,6 +224,49 @@ export const projects: Project[] = [
     focusQualities: ['ばね部形状', '保持部位置', '搬送中の変形抑制'],
     verificationSummary: '試作（B-I01）・一部CAE（B-I02、判断保留）。量産確認の記録なし。',
     figureIds: ['FIG-B-PRODUCT'],
+    background: {
+      application: '小型機器のハウジングに組み込み、別部品（板状の部品の縁）をばね部で上から押さえて保持する端子（架空）。',
+      usage: '基部をハウジングの溝に固定する。斜めに立ち上がる保持部で高さを稼ぎ、基部と平行に延びるばね部の先端側で相手部品を弾性的に押さえる。押さえる力はばね部の角度と高さで決まる。',
+      targetShape: {
+        summary: '平らな基部から保持部が45°で立ち上がり、その先でばね部が基部と平行に戻る段付き形状。曲げは2か所で、先端側の曲げ線2から先に曲げる。',
+        figureId: 'FIG-B-TARGET',
+        features: [
+          { label: '基部', value: '長さ 3.0 mm', note: 'ハウジングへの固定部' },
+          { label: '保持部', value: '立上げ角 45°（曲げ線1）', partId: 'B-HOLD' },
+          { label: '段差', value: '1.2 mm', partId: 'B-HOLD', note: '基部の下面からばね部の下面まで' },
+          { label: 'ばね部', value: '長さ 2.0 mm、基部と平行（曲げ線2）', partId: 'B-SPRING' },
+          { label: '幅', value: '1.0 mm（全長で一定）' },
+          { label: '板厚', value: '0.3 mm' },
+        ],
+      },
+      requirements: [
+        {
+          id: 'B-REQ1', item: 'ばね部の形状（角度・平行度）', target: '基部と平行',
+          why: 'ばね部の角度がずれると、相手部品を押さえる位置と力（ばね荷重）が変わる。保持力の不足や部品の傷の原因になる。',
+          partIds: ['B-SPRING'], riskIds: ['B-R01'], conditionIds: ['B-C-TOL'],
+        },
+        {
+          id: 'B-REQ2', item: '保持部の位置（段差の高さ）', target: '段差 1.2 mm',
+          why: '段差で相手部品に対するばね部の高さが決まり、押さえ量（たわみ量）が決まる。',
+          partIds: ['B-HOLD'], riskIds: ['B-R02'], conditionIds: ['B-C-TOL'],
+        },
+        {
+          id: 'B-REQ3', item: '搬送中の変形抑制', target: '曲げ後のばね部・保持部が送りや支持で変形しないこと',
+          why: '先に曲げたばね部はストリップの面から突き出しており、後工程の送りや支持で触れると形状が崩れる。',
+          partIds: ['B-SPRING', 'B-HOLD'], riskIds: ['B-R02'], conditionIds: [],
+        },
+        {
+          id: 'B-REQ4', item: '最終形状の寸法ばらつき', target: 'ばらつきを小さく（目標値は記録なし）',
+          why: '組立時にハウジングへそのまま挿入するため、個体ごとの形状差が保持力の差になる。',
+          partIds: ['B-SPRING', 'B-HOLD'], riskIds: ['B-R01'], conditionIds: ['B-C-DIMVAR'],
+        },
+      ],
+      challenges: [
+        '曲げが2か所あり、先に曲げたばね部の形状が、後の第2曲げや搬送の影響を受けうる。',
+        '段差（保持部の位置）は曲げ線1の角度と曲げ線2の位置の両方で決まり、それぞれの誤差が積み重なる。',
+      ],
+      sourceRefs: [ref('B-D00', 'background')],
+    },
     conditions: projectBConditions,
     policies: [
       {

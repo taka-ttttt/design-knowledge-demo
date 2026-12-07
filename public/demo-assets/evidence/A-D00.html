@@ -17,6 +17,10 @@
 <tr><th>資料の位置づけ</th><td>案件Aの設計前提と工程構成を整理した架空資料。</td></tr>
 </tbody></table>
 </header>
+<section id="background" aria-labelledby="h-background">
+<h2 id="h-background">用途・目標形状・要求仕様 <span class="sid">#background</span></h2>
+<p>用途：小型機器の基板に実装し、相手側の平板端子に押し当てて導通させる信号用の接触端子。基部を基板にはんだ付けし、直角に立ち上がった接触部の面で相手端子を受ける。基板実装後は接触部の位置を調整できない。</p><figure><img src="../figures/A-TARGET.svg" alt="目標形状（代表寸法・架空）"><figcaption>目標形状（代表寸法・架空）（模式図・実寸ではない）</figcaption></figure><table><thead><tr><th>項目</th><th>狙い</th><th>理由</th></tr></thead><tbody><tr><td>接触部の曲げ角度</td><td>90°（公差の具体値は<span class="nr">未記録</span>）</td><td>角度がずれると接触位置と押し当て量が変わるため</td></tr><tr><td>接触部の位置</td><td>取付面から先端まで 2.3 mm、倒れなし</td><td>基板実装後に調整できないため</td></tr><tr><td>曲げ部の健全性</td><td>曲げ部の外側に割れ・亀裂がないこと</td><td>曲げ部は通電経路であり、割れは導通不良・破断の起点になるため</td></tr></tbody></table><p>形状上の特徴：接触部の側面の抜き端が曲げ線まで達しており、曲げの外側に抜き端面がかかる。</p>
+</section>
 <section id="requirements" aria-labelledby="h-requirements">
 <h2 id="h-requirements">設計要求 <span class="sid">#requirements</span></h2>
 <figure><img src="../figures/A-PRODUCT.svg" alt="案件Aの製品模式図（L字状端子）"><figcaption>案件Aの製品模式図（L字状端子）（模式図・実寸ではない）</figcaption></figure><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>製品形状</td><td>基部と立上げ接触部を持つL字状端子</td></tr><tr><td>材料系・板厚</td><td>りん青銅系、0.20 mm（仮想条件）</td></tr><tr><td>重点品質</td><td>曲げ角度、接触部位置、曲げ部の健全性</td></tr><tr><td>ストリップ保持</td><td>キャリア保持を維持し、切離しは後段に配置する</td></tr><tr><td>設備上の工程数</td><td>制約あり（具体的な上限は<span class="nr">未記録</span>）</td></tr><tr><td>生産速度</td><td><span class="nr">未記録</span></td></tr><tr><td>製品公差（具体値）</td><td><span class="nr">未記録</span></td></tr></tbody></table><p>設計方針：抜き端部の影響と曲げの影響を分けて検討し、切離しを後段に置く。</p>

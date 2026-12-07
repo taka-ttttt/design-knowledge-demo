@@ -496,3 +496,71 @@ write(
 );
 
 console.log('figures written to', out);
+
+// ---------- 目標形状図（代表寸法入り・架空。360x220、1 mm = 40 px） ----------
+const dimDefs = `<defs><marker id="dm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${C.sub}"/></marker></defs>`;
+const dim = (x1, y1, x2, y2, label, tx, ty, anchor = 'middle') =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.sub}" stroke-width="0.9" marker-start="url(#dm)" marker-end="url(#dm)"/>` +
+  t(tx, ty, label, { size: 10, color: C.text, anchor, weight: 'bold' });
+const ext = (x1, y1, x2, y2) => line(x1, y1, x2, y2, { color: '#94a3b8', w: 0.7 });
+
+write(
+  'A-TARGET',
+  svg(360, 220, '案件A 目標形状（代表寸法・架空）', [
+    dimDefs,
+    t(10, 16, '案件A 目標形状（代表寸法・架空）', { weight: 'bold' }),
+    t(96, 40, '側面図', { size: 9, color: C.sub, anchor: 'middle' }),
+    t(272, 40, '正面図（接触部の面）', { size: 9, color: C.sub, anchor: 'middle' }),
+    line(190, 30, 190, 212, { color: '#e2e8f0', w: 1 }),
+    // 側面図：L字
+    poly([[70, 78], [70, 170], [150, 170]], { w: 8 }),
+    `<path d="M70 130 A40 40 0 0 1 110 170" fill="none" stroke="${C.accent}" stroke-width="0.9" stroke-dasharray="3 2"/>`,
+    t(78, 156, '90°', { size: 10, color: C.accent, weight: 'bold' }),
+    t(16, 160, '内R 0.2', { size: 7.5, color: C.sub }),
+    line(46, 158, 66, 166, { color: '#94a3b8', w: 0.7 }),
+    t(80, 92, '板厚 0.2', { size: 7.5, color: C.sub }),
+    t(80, 110, '接触部', { size: 8.5 }),
+    t(124, 162, '基部', { size: 8.5 }),
+    ext(66, 176, 66, 200), ext(150, 176, 150, 200),
+    dim(66, 196, 150, 196, '2.0', 108, 191),
+    ext(74, 74, 174, 74), ext(154, 174, 174, 174),
+    dim(168, 74, 168, 174, '2.3', 174, 128, 'start'),
+    // 正面図：接触部の面と基部の端面
+    rect(240, 78, 60, 92, { fill: C.fill }),
+    rect(220, 170, 100, 8, { fill: C.fill2 }),
+    line(240, 146, 240, 170, { color: C.warn, w: 3 }),
+    line(300, 146, 300, 170, { color: C.warn, w: 3 }),
+    line(234, 170, 306, 170, { color: C.accent, w: 1, dash: '4 3' }),
+    t(324, 167, '曲げ線', { size: 7.5, color: C.accent }),
+    ext(240, 76, 240, 56), ext(300, 76, 300, 56),
+    dim(240, 60, 300, 60, '1.5', 270, 55),
+    ext(220, 180, 220, 200), ext(320, 180, 320, 200),
+    dim(220, 196, 320, 196, '2.5', 270, 191),
+    t(10, 214, '寸法単位 mm。代表寸法のみ（公差の具体値は記録なし）', { size: 7.5, color: C.sub }),
+  ].join('\n')),
+);
+
+write(
+  'B-TARGET',
+  svg(360, 220, '案件B 目標形状（代表寸法・架空）', [
+    dimDefs,
+    t(10, 16, '案件B 目標形状（代表寸法・架空）', { weight: 'bold' }),
+    t(180, 40, '側面図', { size: 9, color: C.sub, anchor: 'middle' }),
+    poly([[40, 170], [160, 170], [208, 122], [288, 122]], { w: 10 }),
+    circle(160, 170, 2.5, { fill: C.accent, stroke: C.accent }),
+    circle(208, 122, 2.5, { fill: C.accent, stroke: C.accent }),
+    t(152, 160, '曲げ線1', { size: 7.5, color: C.accent, anchor: 'end' }),
+    t(202, 112, '曲げ線2', { size: 7.5, color: C.accent, anchor: 'end' }),
+    `<path d="M194 170 A34 34 0 0 0 184 146" fill="none" stroke="${C.accent}" stroke-width="0.9" stroke-dasharray="3 2"/>`,
+    t(198, 162, '45°', { size: 10, color: C.accent, weight: 'bold' }),
+    t(80, 162, '基部', { size: 8.5 }),
+    ext(40, 177, 40, 202), ext(160, 177, 160, 202),
+    dim(40, 198, 160, 198, '3.0', 100, 193),
+    ext(208, 115, 208, 88), ext(288, 115, 288, 88),
+    dim(208, 92, 288, 92, '2.0', 248, 87),
+    ext(166, 175, 318, 175), ext(294, 127, 318, 127),
+    dim(312, 127, 312, 175, '1.2', 318, 155, 'start'),
+    t(40, 64, '幅 1.0（全長で一定）・板厚 0.3', { size: 8.5, color: C.sub }),
+    t(10, 214, '寸法単位 mm。曲げ順：曲げ線2（先端側）→ 曲げ線1。代表寸法のみ（公差の具体値は記録なし）', { size: 7.5, color: C.sub }),
+  ].join('\n')),
+);

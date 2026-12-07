@@ -1,11 +1,22 @@
+import { GitCompareArrows } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { Breadcrumb, SyntheticNote } from '../components/ui';
-import { getRiskMap, listProjects } from '../data/repository';
-import { PremiseSection } from '../features/risk-map/PremiseSection';
-import { RiskDetailPanel } from '../features/risk-map/RiskDetailPanel';
-import { RiskMap } from '../features/risk-map/RiskMap';
-import { RiskTable } from '../features/risk-map/RiskTable';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
+import { getProjectIssues, getRiskMap, listProjects } from '@/data/repository';
+import { AboutSection } from '@/features/project/AboutSection';
+import { DecisionsSection } from '@/features/project/DecisionsSection';
+import { ReuseSection } from '@/features/project/ReuseSection';
+import { ProcessSection } from '@/features/risk-map/ProcessSection';
 import {
   normalizeSelection,
   selectPart,
@@ -14,10 +25,21 @@ import {
   toSearchParams,
   type RiskFilter,
   type Selection,
-} from '../features/risk-map/selection';
-import { StageDetailPanel } from '../features/risk-map/StageDetailPanel';
+} from '@/features/risk-map/selection';
 
-/** S02 案件概要・工程リスクマップ（S03 工程詳細を内包） */
+const chapters = [
+  { id: 'about', label: 'この端子について' },
+  { id: 'process', label: '工程とリスク' },
+  { id: 'decisions', label: '設計判断' },
+  { id: 'reuse', label: '次に使うとき' },
+];
+
+const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+/**
+ * S02 案件ページ（S03 工程詳細を内包）。
+ * 設計者が他人の案件を理解する順番：①目的・目標形状・要求 → ②工程とリスク → ③設計判断 → ④流用時の確認。
+ */
 export function ProjectDetailPage() {
   const { projectId = '' } = useParams();
   const [params, setParams] = useSearchParams();
@@ -37,75 +59,122 @@ export function ProjectDetailPage() {
 
   if (!map || !selection) {
     return (
-      <section className="empty-state" role="alert">
-        <h1>案件が見つかりません</h1>
-        <p>「{projectId}」に該当する案件は登録済みデモデータにありません。</p>
-        <p>
+      <section role="alert" className="mx-auto max-w-xl py-16 text-center">
+        <h1 className="text-2xl font-bold">案件が見つかりません</h1>
+        <p className="text-muted-foreground mt-2">「{projectId}」に該当する案件は登録済みのデモデータにありません。</p>
+        <Button asChild variant="outline" className="mt-6">
           <Link to="/projects">案件ライブラリへ戻る</Link>
-        </p>
+        </Button>
       </section>
     );
   }
 
   const { project } = map;
-  // 選択はURLに保持（replace：選択操作で履歴を増やさない。戻る操作で直前の画面の選択状態を復元）
-  const update = (next: Selection) => setParams(toSearchParams(next), { replace: true });
-  const onSelectStage = (id: string | undefined) => update(id ? selectStage(map, selection, id) : { filter: selection.filter });
-  const onSelectRisk = (id: string | undefined) => update(selectRisk(map, selection, id));
+  const issues = getProjectIssues(project.id);
+  const view = params.get('view') === 'list' ? 'list' : 'map';
+  // 選択はURLに保持（replace：選択操作で履歴を増やさない）
+  const update = (next: Selection, nextView: 'map' | 'list' = view) => {
+    const p = toSearchParams(next);
+    if (nextView === 'list') p.set('view', 'list');
+    setParams(p, { replace: true, preventScrollReset: true });
+  };
+  const onSelectStage = (id: string) => {
+    // リスク表示中に同じ工程を押したら、その工程の中身を表示する
+    if (id === selection.stageId && selection.riskId) return update({ ...selection, riskId: undefined });
+    update(selectStage(map, selection, id));
+  };
+  const onSelectRisk = (id: string) => update(selectRisk(map, selection, id));
+  const onSelectRiskAndShow = (id: string) => {
+    update(selectRisk(map, { ...selection, riskId: undefined }, id), 'map');
+    requestAnimationFrame(() => scrollToId('process'));
+  };
   const onSelectPart = (id: string) => update(selectPart(selection, id));
   const onFilter = (filter: RiskFilter) => update({ ...selection, filter });
+  const onClear = () => update({ filter: 'all' });
   const other = listProjects().find((p) => p.id !== project.id);
-  const selectedRisk = map.risks.find((r) => r.id === selection.riskId);
 
   return (
-    <div className="project-detail">
-      <Breadcrumb items={[{ label: '案件ライブラリ', to: '/projects' }, { label: `案件${project.code}：${project.title}` }]} />
-      <header className="project-detail__header">
+    <div>
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink asChild>
+              <Link to="/projects">案件ライブラリ</Link>
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>{project.title}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      <header className="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1>
-            案件{project.code}：{project.title} <span className="id-label">{project.id}</span>
-          </h1>
-          <p className="page-lead">{project.productSummary}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-3xl font-bold tracking-tight">{project.title}</h1>
+            <Badge variant="outline" className="font-mono">
+              {project.id}
+            </Badge>
+            <Badge variant="caution">架空案件</Badge>
+          </div>
         </div>
-        <div className="project-detail__actions">
-          {other && (
-            <Link className="button" to={`/compare?base=${project.id}&target=${other.id}`}>
-              条件差を比較
+        {other && (
+          <Button asChild variant="outline">
+            <Link to={`/compare?base=${project.id}&target=${other.id}`}>
+              <GitCompareArrows />
+              {other.title}と条件を比較
             </Link>
-          )}
-        </div>
+          </Button>
+        )}
       </header>
-      <SyntheticNote>架空のデモ案件です。実在の設計・実測ではありません。</SyntheticNote>
-      {selection.notices.length > 0 && (
-        <div className="notice" role="status">
-          {selection.notices.map((n) => (
-            <p key={n}>{n}</p>
+
+      <nav aria-label="ページ内の章" className="bg-background/95 sticky top-14 z-30 -mx-6 mt-4 border-b px-6 backdrop-blur">
+        <ol className="flex gap-1">
+          {chapters.map((c, i) => (
+            <li key={c.id}>
+              <button
+                type="button"
+                onClick={() => scrollToId(c.id)}
+                className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium"
+              >
+                <span className="bg-muted text-foreground grid size-5 place-items-center rounded-full text-[11px] font-bold">{i + 1}</span>
+                {c.label}
+              </button>
+            </li>
           ))}
-        </div>
+        </ol>
+      </nav>
+
+      {selection.notices.length > 0 && (
+        <Alert variant="caution" className="mt-4">
+          <AlertDescription>
+            {selection.notices.map((n) => (
+              <p key={n}>{n}</p>
+            ))}
+          </AlertDescription>
+        </Alert>
       )}
 
-      <PremiseSection project={project} onSelectStage={(id) => onSelectStage(id)} onSelectRisk={(id) => onSelectRisk(id)} />
-      <RiskMap map={map} selection={selection} onSelectStage={onSelectStage} onSelectRisk={onSelectRisk} onFilter={onFilter} />
-
-      <div className="project-detail__lower">
-        {selection.stageId ? (
-          <StageDetailPanel
-            stageId={selection.stageId}
-            selection={selection}
-            onSelectStage={onSelectStage}
-            onSelectRisk={(id) => onSelectRisk(id)}
-            onSelectPart={onSelectPart}
-          />
-        ) : (
-          <section className="panel panel--placeholder" aria-label="工程の詳細">
-            <h2 className="section-title">工程の詳細</h2>
-            <p className="muted">工程を選択すると、加工前後の形状・目的・工程固有条件・対象部位・関係するリスクを表示します。キーボードでは ← → で工程を移動できます。</p>
-          </section>
-        )}
-        <RiskDetailPanel risk={selectedRisk} onClose={() => onSelectRisk(undefined)} />
+      <div className="mt-8 space-y-16">
+        <AboutSection project={project} onSelectRisk={onSelectRiskAndShow} />
+        <ProcessSection
+          project={project}
+          map={map}
+          selection={selection}
+          view={view}
+          onView={(v) => update(selection, v)}
+          onSelectStage={onSelectStage}
+          onSelectRisk={onSelectRisk}
+          onSelectPart={onSelectPart}
+          onFilter={onFilter}
+          onClear={onClear}
+          onShowStage={() => update({ ...selection, riskId: undefined })}
+          onOpenDecision={(id) => scrollToId(`decision-${id}`)}
+        />
+        <DecisionsSection issues={issues} onSelectRisk={onSelectRiskAndShow} />
+        <ReuseSection project={project} issues={issues} />
       </div>
-
-      <RiskTable map={map} selection={selection} onSelectRisk={(id) => onSelectRisk(id)} onClearStage={() => onSelectStage(undefined)} />
     </div>
   );
 }

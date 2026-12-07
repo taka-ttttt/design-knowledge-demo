@@ -56,6 +56,44 @@ export interface Policy {
   sourceRefs: EvidenceRef[];
 }
 
+/** 目標形状の代表寸法・特徴（架空。公差は含まない） */
+export interface ShapeFeature {
+  label: string;
+  value: string;
+  partId?: string;
+  note?: string;
+}
+
+/** 要求仕様のポイント：何を狙い、なぜそれが製品機能にとって重要か */
+export interface Requirement {
+  id: string;
+  item: string;
+  target: string;
+  why: string;
+  partIds: string[];
+  /** この要求を損なうおそれとして記録されたリスク */
+  riskIds: string[];
+  /** 関係する案件共通条件（公差の記録有無など） */
+  conditionIds: string[];
+}
+
+/** 案件の背景：どんな端子で、どんな形を、なぜ狙うのか（設計判断は含めない） */
+export interface ProjectBackground {
+  /** どこで何に使われる端子か */
+  application: string;
+  /** 相手部品との関係・使われ方 */
+  usage: string;
+  targetShape: {
+    summary: string;
+    figureId: string;
+    features: ShapeFeature[];
+  };
+  requirements: Requirement[];
+  /** 形状と要求から生じる、設計上の難しさ（前提として。対処・判断は書かない） */
+  challenges: string[];
+  sourceRefs: EvidenceRef[];
+}
+
 export interface Project {
   id: string;
   /** 表示用の短い記号（A / B） */
@@ -68,6 +106,7 @@ export interface Project {
   /** 検証状況の概要（一覧用） */
   verificationSummary: string;
   figureIds: string[];
+  background: ProjectBackground;
   conditions: Condition[];
   policies: Policy[];
   stageIds: string[];

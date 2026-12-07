@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="案件A 目標形状（代表寸法・架空）">
+<title>案件A 目標形状（代表寸法・架空）</title>
+<rect x="0" y="0" width="360" height="220" fill="#ffffff"/>
+<defs><marker id="dm" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#64748b"/></marker></defs>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">案件A 目標形状（代表寸法・架空）</text>
+<text x="96" y="40" font-size="9" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">側面図</text>
+<text x="272" y="40" font-size="9" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">正面図（接触部の面）</text>
+<line x1="190" y1="30" x2="190" y2="212" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<polyline points="70,78 70,170 150,170" fill="none" stroke="#334155" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 130 A40 40 0 0 1 110 170" fill="none" stroke="#2563eb" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="78" y="156" font-size="10" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">90°</text>
+<text x="16" y="160" font-size="7.5" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">内R 0.2</text>
+<line x1="46" y1="158" x2="66" y2="166" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<text x="80" y="92" font-size="7.5" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">板厚 0.2</text>
+<text x="80" y="110" font-size="8.5" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">接触部</text>
+<text x="124" y="162" font-size="8.5" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">基部</text>
+<line x1="66" y1="176" x2="66" y2="200" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="150" y1="176" x2="150" y2="200" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="66" y1="196" x2="150" y2="196" stroke="#64748b" stroke-width="0.9" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="108" y="191" font-size="10" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">2.0</text>
+<line x1="74" y1="74" x2="174" y2="74" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="154" y1="174" x2="174" y2="174" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="168" y1="74" x2="168" y2="174" stroke="#64748b" stroke-width="0.9" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="174" y="128" font-size="10" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">2.3</text>
+<rect x="240" y="78" width="60" height="92" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<rect x="220" y="170" width="100" height="8" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<line x1="240" y1="146" x2="240" y2="170" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="300" y1="146" x2="300" y2="170" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="234" y1="170" x2="306" y2="170" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text x="324" y="167" font-size="7.5" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">曲げ線</text>
+<line x1="240" y1="76" x2="240" y2="56" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="300" y1="76" x2="300" y2="56" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="240" y1="60" x2="300" y2="60" stroke="#64748b" stroke-width="0.9" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="270" y="55" font-size="10" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">1.5</text>
+<line x1="220" y1="180" x2="220" y2="200" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="320" y1="180" x2="320" y2="200" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="220" y1="196" x2="320" y2="196" stroke="#64748b" stroke-width="0.9" marker-start="url(#dm)" marker-end="url(#dm)"/><text x="270" y="191" font-size="10" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">2.5</text>
+<text x="10" y="214" font-size="7.5" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">寸法単位 mm。代表寸法のみ（公差の具体値は記録なし）</text>
+</svg>

@@ -17,6 +17,10 @@
 <tr><th>資料の位置づけ</th><td>案件Bの設計前提と工程構成を整理した架空資料。</td></tr>
 </tbody></table>
 </header>
+<section id="background" aria-labelledby="h-background">
+<h2 id="h-background">用途・目標形状・要求仕様 <span class="sid">#background</span></h2>
+<p>用途：小型機器のハウジングに組み込み、板状の部品の縁をばね部で上から押さえて保持する端子。基部をハウジングの溝に固定し、保持部で高さを稼ぎ、ばね部の先端側で相手部品を弾性的に押さえる。</p><figure><img src="../figures/B-TARGET.svg" alt="目標形状（代表寸法・架空）"><figcaption>目標形状（代表寸法・架空）（模式図・実寸ではない）</figcaption></figure><table><thead><tr><th>項目</th><th>狙い</th><th>理由</th></tr></thead><tbody><tr><td>ばね部の形状</td><td>基部と平行</td><td>角度で押さえる位置と力が変わるため</td></tr><tr><td>保持部の位置（段差）</td><td>1.2 mm</td><td>押さえ量（たわみ量）が段差で決まるため</td></tr><tr><td>搬送中の変形抑制</td><td>曲げ後のばね部・保持部が変形しないこと</td><td>先に曲げたばね部が突き出しており、送りや支持で触れると崩れるため</td></tr><tr><td>最終形状の寸法ばらつき</td><td>小さく（目標値は<span class="nr">未記録</span>）</td><td>個体ごとの形状差が保持力の差になるため</td></tr></tbody></table>
+</section>
 <section id="requirements" aria-labelledby="h-requirements">
 <h2 id="h-requirements">設計要求 <span class="sid">#requirements</span></h2>
 <figure><img src="../figures/B-PRODUCT.svg" alt="案件Bの製品模式図（段付き端子・側面）"><figcaption>案件Bの製品模式図（段付き端子・側面）（模式図・実寸ではない）</figcaption></figure><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>製品形状</td><td>基部と2箇所の曲げ部を持つ段付き端子</td></tr><tr><td>材料系・板厚</td><td>銅合金系（詳細材質は<span class="nr">未記録</span>）、0.30 mm（仮想条件）</td></tr><tr><td>重点品質</td><td>ばね部（B-SPRING）形状、保持部（B-HOLD）位置、搬送時の変形抑制</td></tr><tr><td>主な制約</td><td>キャリア保持、最終形状の寸法ばらつき低減</td></tr></tbody></table><p>設計方針：搬送時の支持と、複数曲げ部の形状変化を重視する。</p>

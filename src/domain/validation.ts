@@ -114,6 +114,19 @@ export function validateDataset(d: ValidationInput, assets?: AssetReader): strin
       checkRefs(`${p.id}/${c.id}`, c.sourceRefs, { projectId: p.id });
       checkConditionState(`${p.id}/${c.id}`, c, err);
     }
+    // 背景（用途・目標形状・要求仕様）
+    const bg = p.background;
+    const tf = F.get(bg.targetShape.figureId);
+    if (!tf) err(`${p.id}: 目標形状図 ${bg.targetShape.figureId} がない`);
+    else if (tf.projectId !== p.id) err(`${p.id}: 目標形状図は別案件`);
+    bg.targetShape.features.forEach((f) => !f.partId || PT.get(f.partId)?.projectId === p.id || err(`${p.id}: 形状特徴の部位 ${f.partId} が不正`));
+    checkRefs(`${p.id}/background`, bg.sourceRefs, { projectId: p.id });
+    if (bg.requirements.length === 0) err(`${p.id}: 要求仕様がない`);
+    for (const rq of bg.requirements) {
+      rq.partIds.forEach((x) => PT.get(x)?.projectId === p.id || err(`${rq.id}: 部位 ${x} が案件にない`));
+      rq.riskIds.forEach((x) => R.get(x)?.projectId === p.id || err(`${rq.id}: リスク ${x} が案件にない`));
+      rq.conditionIds.forEach((x) => condIds.get(x) === p.id || err(`${rq.id}: 条件 ${x} が案件にない`));
+    }
     for (const pol of p.policies) {
       pol.conditionIds.forEach((c) => condIds.get(c) === p.id || err(`${pol.id}: 条件 ${c} が案件にない`));
       pol.stageIds.forEach((s) => S.get(s)?.projectId === p.id || err(`${pol.id}: 工程 ${s} が案件にない`));

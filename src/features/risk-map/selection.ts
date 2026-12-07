@@ -3,8 +3,8 @@
  * - リスク選択時、工程が未選択または無関係なら着目工程に移動する。
  * - 工程選択変更時、無関係なリスク選択を解除する。
  */
-import type { Risk } from '../../domain/types';
-import type { RiskMapView } from '../../data/repository';
+import type { Risk } from '@/domain/types';
+import type { RiskMapView } from '@/data/repository';
 
 export type RiskFilter = 'all' | 'anticipated' | 'observed' | 'open';
 

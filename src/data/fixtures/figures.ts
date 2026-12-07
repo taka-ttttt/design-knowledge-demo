@@ -50,6 +50,30 @@ export const figures: Figure[] = [
     isSchematic: true,
   },
 
+  // ---- 目標形状図（代表寸法入り・架空） ----
+  {
+    id: 'FIG-A-TARGET', scope: 'project', projectId: 'PRJ-A', kindLabel: '目標形状図（代表寸法・架空）',
+    src: `${fig}A-TARGET.svg`,
+    alt: '案件Aの目標形状。左：側面図。基部（長さ2.0 mm）の一端から接触部が90°に立ち上がり、高さ2.3 mm、曲げ内側R0.2 mm、板厚0.2 mm。右：接触部の正面図。基部幅2.5 mm、接触部幅1.5 mm。接触部の側面の抜き端部が曲げ線に接している。',
+    viewBox: { width: 360, height: 220 },
+    markers: [
+      { id: 'M-A-TARGET-BEND', partId: 'A-BEND', x: 32, y: 184, label: '曲げ部' },
+      { id: 'M-A-TARGET-EDGE', partId: 'A-EDGE', x: 212, y: 150, label: '抜き端部' },
+    ],
+    isSchematic: true,
+  },
+  {
+    id: 'FIG-B-TARGET', scope: 'project', projectId: 'PRJ-B', kindLabel: '目標形状図（代表寸法・架空）',
+    src: `${fig}B-TARGET.svg`,
+    alt: '案件Bの目標形状（側面図）。基部（長さ3.0 mm）から保持部が45°で立ち上がり（曲げ線1）、段差1.2 mmの位置でばね部（長さ2.0 mm）が基部と平行に戻る（曲げ線2）。幅1.0 mm、板厚0.3 mm。',
+    viewBox: { width: 360, height: 220 },
+    markers: [
+      { id: 'M-B-TARGET-HOLD', partId: 'B-HOLD', x: 166, y: 130, label: '保持部' },
+      { id: 'M-B-TARGET-SPRING', partId: 'B-SPRING', x: 248, y: 142, label: 'ばね部' },
+    ],
+    isSchematic: true,
+  },
+
   // ---- 案件A 工程模式図 ----
   stageA(1, 'A-S01 パイロット穴抜き：キャリアにパイロット穴が2つあけられた平らなストリップ。側面は平ら。', [
     { id: 'M-A-S01-CARRIER', partId: 'A-CARRIER', x: 80, y: 154, label: 'キャリア' },

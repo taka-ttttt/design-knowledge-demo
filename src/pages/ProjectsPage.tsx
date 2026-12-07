@@ -1,86 +1,78 @@
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { FigureView } from '../components/FigureView';
-import { ConditionValue, SyntheticNote } from '../components/ui';
-import { getFigure, getRiskEvidenceStages, getRiskMap, listProjects } from '../data/repository';
-import { evidenceStageLabel, recognitionLabel } from '../domain/labels';
-import type { Project } from '../domain/types';
+import { FigureView } from '@/components/FigureView';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { getCondition, getFigure, getProjectRisks, listProjects } from '@/data/repository';
 
-/** S01 案件一覧：製品の違いが一目で分かり、比較できるカード */
+/** S01 案件一覧：どんな端子で、何が要求された案件かで選べるようにする */
 export function ProjectsPage() {
   const projects = listProjects();
   return (
-    <section>
-      <div className="page-header">
-        <h1>案件ライブラリ</h1>
-        <p className="page-lead">過去案件の設計前提・工程・リスク・判断を確認できます。案件を選んで開いてください。</p>
-        <SyntheticNote />
-      </div>
-      <ul className="project-cards">
-        {projects.map((p) => (
-          <li key={p.id}>
-            <ProjectCard project={p} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function cond(p: Project, key: string) {
-  return p.conditions.find((c) => c.key === key);
-}
-
-function ProjectCard({ project: p }: { project: Project }) {
-  const map = getRiskMap(p.id)!;
-  const fig = p.figureIds.map(getFigure).find(Boolean);
-  const recognitions = map.risks.reduce<Record<string, number>>((acc, r) => {
-    acc[r.recognition] = (acc[r.recognition] ?? 0) + 1;
-    return acc;
-  }, {});
-  const stagesReached = [...new Set(map.risks.flatMap((r) => getRiskEvidenceStages(r.id)))].sort();
-  const material = cond(p, 'material');
-  const thickness = cond(p, 'thickness');
-  return (
-    <article className="project-card" aria-labelledby={`pc-${p.id}`}>
-      <div className="project-card__figure">{fig && <FigureView figure={fig} showCaption={false} />}</div>
-      <div className="project-card__body">
-        <p className="project-card__id">
-          {p.id}・架空案件{p.code}
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">案件ライブラリ</h1>
+        <p className="text-muted-foreground mt-1">
+          過去の金型設計案件を、端子の目的・要求から読み、工程ごとのリスクと設計判断までたどれます。
         </p>
-        <h2 id={`pc-${p.id}`} className="project-card__title">
-          {p.title}
-        </h2>
-        <p className="project-card__summary">{p.productSummary}</p>
-        <dl className="kv">
-          <dt>材料・板厚</dt>
-          <dd>
-            {material && <ConditionValue condition={material} />}／{thickness && <ConditionValue condition={thickness} />}
-          </dd>
-          <dt>主要加工</dt>
-          <dd>
-            {p.mainOperations}（{map.stages.length}工程）
-          </dd>
-          <dt>設計上の重点</dt>
-          <dd>{p.focusQualities.join('、')}</dd>
-          <dt>記録済みリスク</dt>
-          <dd>
-            {map.uniqueRiskCount}件（
-            {Object.entries(recognitions)
-              .map(([k, n]) => `${recognitionLabel[k as keyof typeof recognitionLabel]}${n}`)
-              .join('・')}
-            ）
-          </dd>
-          <dt>検証の概要</dt>
-          <dd>
-            {stagesReached.map((s) => `${s} ${evidenceStageLabel[s]}`).join('・')}
-            <br />
-            <span className="muted">{p.verificationSummary}</span>
-          </dd>
-        </dl>
-        <Link className="button button--primary" to={`/projects/${p.id}`}>
-          案件を開く
-        </Link>
       </div>
-    </article>
+      <ul className="grid gap-5 lg:grid-cols-2">
+        {projects.map((p) => {
+          const fig = getFigure(p.figureIds[0]);
+          const mat = getCondition(`${p.code}-C-MAT`);
+          const thk = getCondition(`${p.code}-C-THK`);
+          const riskCount = getProjectRisks(p.id).length;
+          return (
+            <li key={p.id} className="h-full">
+              <Card data-project-id={p.id} className="h-full gap-4">
+                <CardHeader>
+                  <div className="text-muted-foreground flex items-center gap-2 text-xs">
+                    <span className="font-mono">{p.id}</span>
+                    <span>架空案件</span>
+                  </div>
+                  <CardTitle className="text-xl">{p.title}</CardTitle>
+                  <p className="text-muted-foreground text-sm">{p.background.application}</p>
+                </CardHeader>
+                <CardContent className="grid flex-1 grid-cols-[minmax(0,200px)_1fr] gap-5">
+                  {fig && <FigureView figure={fig} hideMarkers caption={false} frameClassName="border" />}
+                  <div className="space-y-3">
+                    <div>
+                      <h3 className="text-muted-foreground mb-1.5 text-xs font-medium">要求仕様のポイント</h3>
+                      <ul className="space-y-1 text-sm">
+                        {p.background.requirements.map((r) => (
+                          <li key={r.id} className="flex gap-2">
+                            <span className="bg-primary mt-2 size-1.5 shrink-0 rounded-full" aria-hidden="true" />
+                            <span>
+                              <span className="font-medium">{r.item}</span>
+                              <span className="text-muted-foreground">：{r.target}</span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      <Badge variant="secondary">
+                        {String(mat?.value)}／{String(thk?.value)} {thk?.unit}
+                      </Badge>
+                      <Badge variant="secondary">{p.stageIds.length}工程</Badge>
+                      <Badge variant="secondary">記録されたリスク {riskCount}件</Badge>
+                    </div>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild>
+                    <Link to={`/projects/${p.id}`}>
+                      案件を開く
+                      <ArrowRight />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
