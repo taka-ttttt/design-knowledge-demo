@@ -82,7 +82,7 @@ export function ProcessSection(props: Props) {
               aria-label="リスクの絞り込み"
             >
               {(Object.keys(riskFilterLabel) as RiskFilter[]).map((f) => (
-                <ToggleGroupItem key={f} value={f} title={riskFilterDescription[f]} className="px-3">
+                <ToggleGroupItem key={f} value={f} title={riskFilterDescription[f]} className="flex-none px-3">
                   {riskFilterLabel[f]}
                 </ToggleGroupItem>
               ))}
