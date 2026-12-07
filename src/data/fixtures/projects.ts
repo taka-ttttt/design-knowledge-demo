@@ -307,9 +307,14 @@ export const stages: Stage[] = [
   },
   {
     id: 'B-S02', projectId: 'PRJ-B', order: 2, name: '第1曲げ', operationTypes: ['bend'],
-    purpose: 'ばね部の中間形状形成',
-    inputSummary: '平板状の端子輪郭', outputSummary: 'ばね部が曲げられた形状',
+    purpose: 'ばね部の中間形状形成（先端側の曲げ線2を曲げる）',
+    inputSummary: '平板状の端子輪郭', outputSummary: '先端側のばね部が曲げられ、保持部は平らな形状',
     conditions: [
+      {
+        id: 'B-S02-C-ORDER', key: 'bend_order', label: '曲げ順', category: 'tooling',
+        value: '先端側（曲げ線2）→キャリア側（曲げ線1）', unit: null, state: 'confirmed', scope: 'stage',
+        sourceRefs: [ref('B-D00', 'stages')], note: 'キャリアから遠い先端側から曲げる。',
+      },
       {
         id: 'B-S02-C-ADJ', key: 'bend_adjustment', label: '曲げ形状・加工条件', category: 'tooling',
         value: '調整案を試作で選択（B-I01）', unit: null, state: 'confirmed', scope: 'stage',
@@ -322,8 +327,8 @@ export const stages: Stage[] = [
   },
   {
     id: 'B-S03', projectId: 'PRJ-B', order: 3, name: '第2曲げ', operationTypes: ['bend'],
-    purpose: '保持部形状の形成',
-    inputSummary: 'ばね部が曲げられた形状', outputSummary: '段付きの最終形状',
+    purpose: '保持部形状の形成（キャリア側の曲げ線1を曲げる）',
+    inputSummary: '先端側のばね部が曲げられた形状', outputSummary: '保持部が立ち上がり、ばね部が基部と平行になった段付きの最終形状',
     conditions: [
       {
         id: 'B-S03-C-SUPPORT', key: 'bend_support', label: '第2曲げ時の支持位置', category: 'tooling',
@@ -350,6 +355,6 @@ export const parts: Part[] = [
   { id: 'A-EDGE', projectId: 'PRJ-A', label: '抜き端部', description: '外形抜きで形成される、曲げ部近傍の端部。' },
   { id: 'A-BEND', projectId: 'PRJ-A', label: '曲げ部', description: '基部と立上げ接触部の間の曲げ部。' },
   { id: 'A-CARRIER', projectId: 'PRJ-A', label: 'キャリア連結部', description: '端子とキャリアをつなぐ部位。切離し工程で分離する。' },
-  { id: 'B-SPRING', projectId: 'PRJ-B', label: 'ばね部', description: '第1曲げで形成するばね部。' },
-  { id: 'B-HOLD', projectId: 'PRJ-B', label: '保持部', description: '第2曲げで形成する保持部。' },
+  { id: 'B-SPRING', projectId: 'PRJ-B', label: 'ばね部', description: '先端側の部位。第1曲げ（曲げ線2）で形成する。' },
+  { id: 'B-HOLD', projectId: 'PRJ-B', label: '保持部', description: '基部とばね部の間の部位。第2曲げ（曲げ線1）で立ち上げて形成する。' },
 ];

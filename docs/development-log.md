@@ -33,6 +33,8 @@
 | B-I01 の案2 | 不採用（評価・理由は記録なし） | 仕様は「前者を試作で選択」のみ |
 | 分類 | 「材料特性」「金型構造」を未整備の分類として追加 | S08 の記述に従う |
 | 教材 | 各教材に p.1 表紙を追加 | スライド資料らしさ。参照は p.2 以降 |
+| 案件Bの曲げ順（CP1で修正） | 先端側の曲げ線2を第1曲げ、キャリア側の曲げ線1を第2曲げとした。仕様の「第1曲げ＝ばね部」「第2曲げ＝保持部」を保つため、部位を 基部→保持部→ばね部（先端）の順に配置。B-S02に工程固有条件「曲げ順」を追加 | 設計者レビュー：先端から曲げるのが一般的 |
+| A-D04の図（CP1で修正） | 切離し後の姿勢変化を、工程図と同じ平面図で表示 | 設計者レビュー：側面図への切り替わりが不自然 |
 | `Condition.category` 等 | 型に `category`（4.3節の分類）、`Policy.kind`、`Issue.importance/resultSummary/reuseChecks/alternativesNote`、`Stage.partIds/coverageNote`、`Evidence.figureIds/verificationNote`、`Figure.kindLabel`、`KnowledgeTopic.level` を追加 | 画面の必須表示項目を保持するため（概念の削除はなし） |
 
 ## 未実装・次の課題

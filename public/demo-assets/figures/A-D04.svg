@@ -1,19 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="案件A 切離し時の支持と切離し後の姿勢変化（概念）">
-<title>案件A 切離し時の支持と切離し後の姿勢変化（概念）</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="案件A 切離し時の支持と切離し後の姿勢変化（平面・概念）">
+<title>案件A 切離し時の支持と切離し後の姿勢変化（平面・概念）</title>
 <rect x="0" y="0" width="320" height="200" fill="#ffffff"/>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
-<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">切離し時の支持（左）と切離し後の姿勢変化の想定記録（右）</text>
-<rect x="20" y="158" width="120" height="20" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
-<rect x="73" y="140" width="14" height="18" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
-<polyline points="50,140 110,140 110,80" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<line x1="60" y1="150" x2="100" y2="150" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2" stroke-linecap="round"/>
-<polygon points="60,146 54,156 66,156" fill="#2563eb"/>
-<polygon points="100,146 94,156 106,156" fill="#2563eb"/>
-<text x="20" y="50" font-size="7" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">支持（▲：概念。具体的方法は未記録）</text>
-<text x="20" y="190" font-size="7" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">キャリア</text>
-<line x1="165" y1="30" x2="165" y2="185" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
-<polyline points="190,140 250,140 250,80" fill="none" stroke="#cbd5e1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="195,128 253,148 272,92" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"/>
-<text x="200" y="70" font-size="7" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">破線：切離し後の姿勢変化（想定）</text>
-<text x="200" y="168" font-size="7" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">対策後の測定記録なし</text>
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#64748b" stroke-width="1"/></pattern></defs>
+<text x="10" y="16" font-size="9" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">切離し時（左）と切離し後の姿勢変化（右）　平面</text>
+<text x="80" y="34" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">切離し時</text>
+<g transform="translate(0,20)">
+<rect x="10" y="140" width="140" height="28" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<circle cx="35" cy="154" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<circle cx="125" cy="154" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+
+<rect x="73" y="126" width="14" height="14" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<rect x="55" y="86" width="50" height="40" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<rect x="65" y="80" width="30" height="6" fill="url(#hatch)" stroke="#334155" stroke-width="1.2"/>
+<line x1="52" y1="86" x2="108" y2="86" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<line x1="66" y1="133" x2="94" y2="133" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2" stroke-linecap="round"/>
+<circle cx="62" cy="118" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1.2"/>
+<circle cx="98" cy="118" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1.2"/>
+</g>
+<text x="10" y="48" font-size="7" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">●：支持（概念。具体的な方法は未記録）</text>
+<text x="118" y="156" font-size="7" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">切離し位置</text>
+<line x1="160" y1="30" x2="160" y2="190" stroke="#e2e8f0" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="34" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">切離し後（想定記録）</text>
+<g transform="translate(160,20)">
+<rect x="10" y="140" width="140" height="28" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<circle cx="35" cy="154" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<circle cx="125" cy="154" r="5" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<rect x="73" y="134" width="14" height="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<g opacity="0.45"><rect x="55" y="80" width="50" height="40" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/><rect x="65" y="74" width="30" height="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/></g>
+<g transform="rotate(12 80 100)"><rect x="55" y="80" width="50" height="40" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4 3"/><rect x="65" y="74" width="30" height="6" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="4 3"/></g>
+</g>
+<text x="170" y="62" font-size="7" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">薄い図形：本来の姿勢</text>
+<text x="170" y="74" font-size="7" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">破線：姿勢変化（向き・量は記録なし）</text>
+<text x="170" y="196" font-size="7" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">対策後の測定記録なし</text>
 </svg>

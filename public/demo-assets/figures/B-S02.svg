@@ -12,13 +12,14 @@
 <text x="146" y="177" font-size="7" fill="#64748b" text-anchor="end" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">キャリア</text>
 <rect x="73" y="126" width="14" height="14" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
 <rect x="55" y="100" width="50" height="26" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
-<rect x="70" y="82" width="20" height="18" fill="url(#hatch)" stroke="#334155" stroke-width="1.2"/>
-<rect x="60" y="68" width="40" height="14" fill="url(#hatch)" stroke="#334155" stroke-width="1.2"/>
+<rect x="60" y="62" width="40" height="38" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<rect x="70" y="47" width="20" height="15" fill="url(#hatch)" stroke="#334155" stroke-width="1.2"/>
 <line x1="52" y1="100" x2="108" y2="100" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
-<line x1="57" y1="82" x2="103" y2="82" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
-<text x="110" y="98" font-size="7" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">曲げ線1</text>
-<text x="104" y="66" font-size="7" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">斜線：傾いた部分</text>
+<line x1="57" y1="62" x2="103" y2="62" stroke="#2563eb" stroke-width="1" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text x="106" y="60" font-size="7" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">曲げ線2</text>
+<text x="96" y="46" font-size="7" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">斜線：曲げたばね部（先端側）</text>
 <line x1="165" y1="150" x2="235" y2="150" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 2" stroke-linecap="round"/>
-<polyline points="168,150 192,150 206,126 216,109" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="200" y="166" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">第1曲げ後（模式）</text>
+<polyline points="168,150 192,150 214,150 224,165" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="196" y="140" font-size="7" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">先端側から曲げ</text>
+<text x="200" y="176" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">第1曲げ後（模式）</text>
 </svg>

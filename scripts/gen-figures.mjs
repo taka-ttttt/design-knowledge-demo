@@ -173,23 +173,25 @@ write(
 );
 
 // ---------- 案件B ----------
+// 案件Bの曲げ順：先端側の曲げ線2を第1曲げ（ばね部形成）、キャリア側の曲げ線1を第2曲げ（保持部形成）
+// 部位：基部 ─曲げ線1─ 保持部 ─曲げ線2─ ばね部（先端）
 const bOutline = (mode, opt = {}) => {
   const parts = [];
   parts.push(rect(73, 126, 14, 14, { fill: opt.bridgeCut ? C.scrap : C.fill, dash: opt.bridgeCut ? '3 2' : undefined }));
   parts.push(rect(55, 100, 50, 26)); // 基部
   if (mode === 'flat') {
-    parts.push(rect(70, 62, 20, 38)); // ばね部
-    parts.push(rect(60, 36, 40, 26)); // 保持部
+    parts.push(rect(60, 62, 40, 38)); // 保持部
+    parts.push(rect(70, 36, 20, 26)); // ばね部（先端）
   } else if (mode === 'first') {
-    parts.push(rect(70, 82, 20, 18, { fill: 'url(#hatch)' }));
-    parts.push(rect(60, 68, 40, 14, { fill: 'url(#hatch)' }));
+    parts.push(rect(60, 62, 40, 38)); // 保持部（平らのまま）
+    parts.push(rect(70, 47, 20, 15, { fill: 'url(#hatch)' })); // ばね部：曲げ線2で曲げ下げ
   } else {
-    parts.push(rect(70, 82, 20, 18, { fill: 'url(#hatch)' }));
-    parts.push(rect(60, 56, 40, 26));
+    parts.push(rect(60, 78, 40, 22, { fill: 'url(#hatch)' })); // 保持部：曲げ線1で立ち上げ
+    parts.push(rect(70, 52, 20, 26)); // ばね部：基部と平行に戻る
   }
   parts.push(line(52, 100, 108, 100, { dash: '4 3', color: C.accent, w: 1 }));
-  if (mode === 'flat') parts.push(line(57, 62, 103, 62, { dash: '4 3', color: C.accent, w: 1 }));
-  else parts.push(line(57, 82, 103, 82, { dash: '4 3', color: C.accent, w: 1 }));
+  const l2 = mode === 'second' ? 78 : 62;
+  parts.push(line(57, l2, 103, l2, { dash: '4 3', color: C.accent, w: 1 }));
   return parts.join('\n');
 };
 
@@ -202,7 +204,10 @@ write(
     carrier(),
     bOutline('flat'),
     t(110, 98, '曲げ線1', { size: 7, color: C.accent }),
-    t(110, 60, '曲げ線2', { size: 7, color: C.accent }),
+    t(106, 60, '曲げ線2', { size: 7, color: C.accent }),
+    t(166, 62, '曲げ順', { size: 8, color: C.text, weight: 'bold' }),
+    t(166, 76, '① 曲げ線2（先端）', { size: 7, color: C.accent }),
+    t(166, 89, '② 曲げ線1', { size: 7, color: C.accent }),
     sideBase([[168, 150], [232, 150]]),
     t(200, 166, '平ら', { size: 8, color: C.sub, anchor: 'middle' }),
   ].join('\n')),
@@ -215,10 +220,11 @@ write(
     frame('B-S02 第1曲げ'),
     carrier(),
     bOutline('first'),
-    t(110, 98, '曲げ線1', { size: 7, color: C.accent }),
-    t(104, 66, '斜線：傾いた部分', { size: 7, color: C.sub }),
-    sideBase([[168, 150], [192, 150], [206, 126], [216, 109]]),
-    t(200, 166, '第1曲げ後（模式）', { size: 8, color: C.sub, anchor: 'middle' }),
+    t(106, 60, '曲げ線2', { size: 7, color: C.accent }),
+    t(96, 46, '斜線：曲げたばね部（先端側）', { size: 7, color: C.sub }),
+    sideBase([[168, 150], [192, 150], [214, 150], [224, 165]]),
+    t(196, 140, '先端側から曲げ', { size: 7, color: C.sub, anchor: 'middle' }),
+    t(200, 176, '第1曲げ後（模式）', { size: 8, color: C.sub, anchor: 'middle' }),
   ].join('\n')),
 );
 
@@ -230,8 +236,9 @@ write(
     carrier(),
     bOutline('second'),
     t(110, 98, '曲げ線1', { size: 7, color: C.accent }),
-    t(110, 80, '曲げ線2', { size: 7, color: C.accent }),
-    sideBase([[168, 150], [192, 150], [206, 126], [232, 126]]),
+    t(106, 76, '曲げ線2', { size: 7, color: C.accent }),
+    t(96, 48, '斜線：立ち上げた保持部', { size: 7, color: C.sub }),
+    sideBase([[168, 150], [192, 150], [205, 132], [223, 132]]),
     t(200, 166, '段付き形状（模式）', { size: 8, color: C.sub, anchor: 'middle' }),
   ].join('\n')),
 );
@@ -248,7 +255,7 @@ write(
     t(98, 136, '切離し位置', { size: 7, color: C.warn }),
     arrow(130, 108, 130, 70),
     t(134, 66, '分離', { size: 7, color: C.sub }),
-    sideBase([[176, 140], [196, 140], [208, 120], [232, 120]]),
+    sideBase([[176, 140], [196, 140], [209, 122], [227, 122]]),
     line(165, 156, 192, 156, { w: 3, color: C.fill2 }),
     t(200, 168, '分離後（模式）', { size: 8, color: C.sub, anchor: 'middle' }),
   ].join('\n')),
@@ -258,15 +265,16 @@ write(
   'B-PRODUCT',
   svg(240, 160, '案件B 保持用ばね端子（段付き）の製品模式図', [
     t(10, 16, '案件B：保持用ばね端子（段付き・側面）', { weight: 'bold' }),
-    poly([[30, 124], [100, 124], [150, 60], [215, 60]], { w: 7 }),
-    poly([[30, 124], [100, 124], [150, 60], [215, 60]], { w: 4, color: C.fill2 }),
+    poly([[30, 124], [100, 124], [140, 66], [215, 66]], { w: 7 }),
+    poly([[30, 124], [100, 124], [140, 66], [215, 66]], { w: 4, color: C.fill2 }),
     t(60, 140, '基部', { size: 8, anchor: 'middle' }),
     t(100, 140, '曲げ部1', { size: 7, color: C.accent, anchor: 'middle' }),
-    t(150, 48, '曲げ部2', { size: 7, color: C.accent, anchor: 'middle' }),
-    t(98, 88, 'ばね部', { size: 8, anchor: 'end' }),
-    t(200, 76, '保持部', { size: 8, anchor: 'middle' }),
+    t(140, 54, '曲げ部2', { size: 7, color: C.accent, anchor: 'middle' }),
+    t(110, 92, '保持部', { size: 8, anchor: 'end' }),
+    t(178, 58, 'ばね部', { size: 8, anchor: 'middle' }),
     circle(100, 124, 3, { fill: C.accent, stroke: C.accent }),
-    circle(150, 60, 3, { fill: C.accent, stroke: C.accent }),
+    circle(140, 66, 3, { fill: C.accent, stroke: C.accent }),
+    t(10, 154, '曲げ順：曲げ部2（先端側）→ 曲げ部1（キャリア側）', { size: 7, color: C.sub }),
   ].join('\n')),
 );
 
@@ -314,38 +322,51 @@ write(
 
 write(
   'A-D04',
-  svg(320, 200, '案件A 切離し時の支持と切離し後の姿勢変化（概念）', [
-    arrowDefs,
-    t(10, 16, '切離し時の支持（左）と切離し後の姿勢変化の想定記録（右）', { weight: 'bold' }),
-    // 左パネル
-    rect(20, 158, 120, 20, { fill: C.fill2 }),
-    rect(73, 140, 14, 18),
-    poly([[50, 140], [110, 140], [110, 80]], { w: 5 }),
-    line(60, 150, 100, 150, { color: C.warn, w: 1.5, dash: '3 2' }),
-    `<polygon points="60,146 54,156 66,156" fill="${C.accent}"/>`,
-    `<polygon points="100,146 94,156 106,156" fill="${C.accent}"/>`,
-    t(20, 50, '支持（▲：概念。具体的方法は未記録）', { size: 7, color: C.accent }),
-    t(20, 196 - 6, 'キャリア', { size: 7, color: C.sub }),
-    // 右パネル
-    line(165, 30, 165, 185, { color: '#e2e8f0', w: 1 }),
-    poly([[190, 140], [250, 140], [250, 80]], { w: 5, color: C.fill2 }),
-    poly([[195, 128], [253, 148], [272, 92]], { w: 3, dash: '5 3', color: C.warn }),
-    t(200, 70, '破線：切離し後の姿勢変化（想定）', { size: 7, color: C.warn }),
-    t(200, 168, '対策後の測定記録なし', { size: 7, color: C.sub }),
+  svg(320, 200, '案件A 切離し時の支持と切離し後の姿勢変化（平面・概念）', [
+    hatch,
+    t(10, 16, '切離し時（左）と切離し後の姿勢変化（右）　平面', { weight: 'bold' }),
+    // 左：切離し時（A-S05 と同じ平面図）
+    t(80, 34, '切離し時', { size: 8, color: C.sub, anchor: 'middle' }),
+    `<g transform="translate(0,20)">`,
+    carrier({ label: false }),
+    aOutline(80),
+    line(66, 133, 94, 133, { color: C.warn, w: 1.5, dash: '3 2' }),
+    circle(62, 118, 3.5, { fill: C.accent, stroke: C.accent }),
+    circle(98, 118, 3.5, { fill: C.accent, stroke: C.accent }),
+    `</g>`,
+    t(10, 48, '●：支持（概念。具体的な方法は未記録）', { size: 7, color: C.accent }),
+    t(118, 156, '切離し位置', { size: 7, color: C.warn }),
+    // 右：切離し後
+    line(160, 30, 160, 190, { color: '#e2e8f0', w: 1 }),
+    t(240, 34, '切離し後（想定記録）', { size: 8, color: C.sub, anchor: 'middle' }),
+    `<g transform="translate(160,20)">`,
+    rect(10, 140, 140, 28, { fill: C.fill2 }),
+    circle(35, 154, 5),
+    circle(125, 154, 5),
+    rect(73, 134, 14, 6, { fill: C.fill }),
+    // 本来の姿勢（薄い実線）
+    `<g opacity="0.45">${rect(55, 80, 50, 40)}${rect(65, 74, 30, 6)}</g>`,
+    // 姿勢変化（破線・回転は模式）
+    `<g transform="rotate(12 80 100)">${rect(55, 80, 50, 40, { fill: 'none', stroke: C.warn, dash: '4 3', w: 1.6 })}${rect(65, 74, 30, 6, { fill: 'none', stroke: C.warn, dash: '4 3', w: 1.6 })}</g>`,
+    `</g>`,
+    t(170, 62, '薄い図形：本来の姿勢', { size: 7, color: C.sub }),
+    t(170, 74, '破線：姿勢変化（向き・量は記録なし）', { size: 7, color: C.warn }),
+    t(170, 196, '対策後の測定記録なし', { size: 7, color: C.sub }),
   ].join('\n')),
 );
 
 write(
   'B-D01',
   svg(320, 200, '案件B ばね部の角度ずれ（概念）', [
-    t(10, 16, '第1曲げ後のばね部角度のずれ（概念図・測定値ではない）', { weight: 'bold' }),
-    poly([[40, 160], [150, 160], [220, 60]], { w: 5 }),
-    poly([[150, 160], [240, 90]], { w: 3, dash: '5 3', color: C.warn }),
-    `<path d="M 200 89 A 70 70 0 0 1 214 107" fill="none" stroke="${C.warn}" stroke-width="1.2"/>`,
-    t(226, 56, '狙いの角度（実線）', { size: 8 }),
-    t(244, 96, '第1曲げ後（破線）', { size: 8, color: C.warn }),
-    t(222, 112, '角度ずれ', { size: 8, color: C.warn }),
-    t(90, 178, '基部', { size: 8, anchor: 'middle' }),
+    t(10, 16, '第1曲げ後のばね部角度のずれ（側面・概念図・測定値ではない）', { weight: 'bold' }),
+    poly([[30, 70], [70, 70], [150, 70], [210, 160]], { w: 5 }),
+    poly([[150, 70], [236, 140]], { w: 3, dash: '5 3', color: C.warn }),
+    `<path d="M 186 124 A 64 64 0 0 0 200 113" fill="none" stroke="${C.warn}" stroke-width="1.2"/>`,
+    t(90, 60, '保持部（第1曲げ時は平ら）', { size: 8, anchor: 'middle' }),
+    t(142, 90, '曲げ線2', { size: 7, color: C.accent, anchor: 'end' }),
+    t(214, 176, '狙いの角度（実線）', { size: 8, anchor: 'middle' }),
+    t(242, 136, '第1曲げ後（破線）', { size: 8, color: C.warn }),
+    t(206, 108, '角度ずれ', { size: 8, color: C.warn }),
     t(10, 194, 'スプリングバックは原因仮説（原因確定ではない）', { size: 8, color: C.sub }),
   ].join('\n')),
 );
@@ -356,15 +377,16 @@ write(
     t(10, 16, '第2曲げ時の支持位置：従来支持（左）／支持位置変更（右）　判断保留', { weight: 'bold' }),
     // 左
     t(80, 40, '案2 従来支持', { size: 9, anchor: 'middle', weight: 'bold' }),
-    poly([[20, 150], [60, 150], [84, 100], [140, 100]], { w: 5 }),
+    poly([[20, 150], [60, 150], [84, 110], [130, 110]], { w: 5 }),
     `<polygon points="40,154 34,166 46,166" fill="${C.accent}"/>`,
     t(40, 180, '支持', { size: 7, color: C.accent, anchor: 'middle' }),
+    t(106, 102, 'ばね部（第1曲げ済み）', { size: 7, color: C.sub, anchor: 'middle' }),
     // 右
     line(160, 30, 160, 185, { color: '#e2e8f0', w: 1 }),
     t(240, 40, '案1 支持位置変更', { size: 9, anchor: 'middle', weight: 'bold' }),
-    poly([[180, 150], [220, 150], [244, 100], [300, 100]], { w: 5 }),
-    `<polygon points="280,104 274,116 286,116" fill="${C.accent}"/>`,
-    t(280, 130, '支持（変更位置）', { size: 7, color: C.accent, anchor: 'middle' }),
+    poly([[180, 150], [220, 150], [244, 110], [290, 110]], { w: 5 }),
+    `<polygon points="270,114 264,126 276,126" fill="${C.accent}"/>`,
+    t(270, 140, '支持（変更位置）', { size: 7, color: C.accent, anchor: 'middle' }),
     t(10, 194, '支持位置は概念的な表示。一部CAE評価のみ、実際の干渉・試作は未確認。', { size: 8, color: C.sub }),
   ].join('\n')),
 );

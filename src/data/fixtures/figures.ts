@@ -41,11 +41,11 @@ export const figures: Figure[] = [
   {
     id: 'FIG-B-PRODUCT', scope: 'project', projectId: 'PRJ-B', kindLabel: '製品模式図',
     src: `${fig}B-PRODUCT.svg`,
-    alt: '案件Bの製品模式図（側面）。基部から斜めに立ち上がるばね部と、その先で水平に戻る保持部を持つ段付き端子。曲げ部は2箇所。',
+    alt: '案件Bの製品模式図（側面）。基部から斜めに立ち上がる保持部と、その先で基部と平行に延びるばね部（先端）を持つ段付き端子。曲げ部は2箇所で、先端側の曲げ部2から曲げる。',
     viewBox: { width: 240, height: 160 },
     markers: [
-      { id: 'M-B-PRODUCT-SPRING', partId: 'B-SPRING', x: 120, y: 92, label: 'ばね部' },
-      { id: 'M-B-PRODUCT-HOLD', partId: 'B-HOLD', x: 176, y: 56, label: '保持部' },
+      { id: 'M-B-PRODUCT-HOLD', partId: 'B-HOLD', x: 120, y: 95, label: '保持部' },
+      { id: 'M-B-PRODUCT-SPRING', partId: 'B-SPRING', x: 190, y: 66, label: 'ばね部' },
     ],
     isSchematic: true,
   },
@@ -71,16 +71,16 @@ export const figures: Figure[] = [
   ]),
 
   // ---- 案件B 工程模式図 ----
-  stageB(1, 'B-S01 パイロット穴・外形抜き：キャリアにつながる基部・ばね部・保持部の輪郭が平らな状態で抜かれている。曲げ線2本は破線。', [
-    { id: 'M-B-S01-SPRING', partId: 'B-SPRING', x: 80, y: 82, label: 'ばね部（予定）' },
-    { id: 'M-B-S01-HOLD', partId: 'B-HOLD', x: 80, y: 48, label: '保持部（予定）' },
+  stageB(1, 'B-S01 パイロット穴・外形抜き：キャリアにつながる基部・保持部・ばね部（先端）の輪郭が平らな状態で抜かれている。曲げ線2本は破線で、先端側の曲げ線2から先に曲げる。', [
+    { id: 'M-B-S01-HOLD', partId: 'B-HOLD', x: 80, y: 82, label: '保持部（予定）' },
+    { id: 'M-B-S01-SPRING', partId: 'B-SPRING', x: 80, y: 48, label: 'ばね部（予定）' },
   ]),
-  stageB(2, 'B-S02 第1曲げ：ばね部が斜めに曲げ上げられ、保持部も同じ向きに傾いた状態。', [
-    { id: 'M-B-S02-SPRING', partId: 'B-SPRING', x: 80, y: 91, label: 'ばね部' },
+  stageB(2, 'B-S02 第1曲げ：先端側の曲げ線2でばね部を曲げた状態。保持部はまだ平ら。', [
+    { id: 'M-B-S02-SPRING', partId: 'B-SPRING', x: 80, y: 54, label: 'ばね部' },
   ]),
-  stageB(3, 'B-S03 第2曲げ：保持部が水平に戻るよう曲げられ、段付き形状になった状態。', [
-    { id: 'M-B-S03-SPRING', partId: 'B-SPRING', x: 80, y: 91, label: 'ばね部' },
-    { id: 'M-B-S03-HOLD', partId: 'B-HOLD', x: 80, y: 66, label: '保持部' },
+  stageB(3, 'B-S03 第2曲げ：キャリア側の曲げ線1で保持部を立ち上げ、ばね部が基部と平行な段付き形状になった状態。', [
+    { id: 'M-B-S03-HOLD', partId: 'B-HOLD', x: 80, y: 89, label: '保持部' },
+    { id: 'M-B-S03-SPRING', partId: 'B-SPRING', x: 80, y: 64, label: 'ばね部' },
   ]),
   stageB(4, 'B-S04 切離し：キャリア連結部で切り離され、段付き端子が分離した状態。', []),
 
@@ -108,33 +108,33 @@ export const figures: Figure[] = [
     isSchematic: true,
   },
   {
-    id: 'FIG-A-D04', scope: 'project', projectId: 'PRJ-A', kindLabel: '概念図',
+    id: 'FIG-A-D04', scope: 'project', projectId: 'PRJ-A', kindLabel: '概念図（平面）',
     src: `${fig}A-D04.svg`,
-    alt: '左：切離し時にキャリア連結部で切断し、端子を支持する概念。右：切離し後に端子の姿勢が傾いた想定（破線）。',
+    alt: '平面図（ストリップ上面）。左：切離し時、キャリア連結部の切離し位置と端子の支持（概念）。右：切離し後、本来の姿勢（薄い図形）に対し端子が回転した想定（破線）。向き・量は記録なし。',
     viewBox: { width: 320, height: 200 },
     markers: [
-      { id: 'M-A-D04-CARRIER', partId: 'A-CARRIER', x: 80, y: 150, label: 'キャリア連結部' },
+      { id: 'M-A-D04-CARRIER', partId: 'A-CARRIER', x: 80, y: 153, label: 'キャリア連結部' },
     ],
     isSchematic: true,
   },
   {
     id: 'FIG-B-D01', scope: 'project', projectId: 'PRJ-B', kindLabel: '概念図（測定値ではない）',
     src: `${fig}B-D01.svg`,
-    alt: 'ばね部の側面。狙いの角度（実線）に対し、第1曲げ後の角度（破線）がずれた状態を示す概念図。',
+    alt: '側面。平らな保持部の先で、曲げ線2で曲げたばね部の狙いの角度（実線）に対し、第1曲げ後の角度（破線）がずれた状態を示す概念図。',
     viewBox: { width: 320, height: 200 },
     markers: [
-      { id: 'M-B-D01-SPRING', partId: 'B-SPRING', x: 150, y: 120, label: 'ばね部' },
+      { id: 'M-B-D01-SPRING', partId: 'B-SPRING', x: 180, y: 115, label: 'ばね部' },
     ],
     isSchematic: true,
   },
   {
     id: 'FIG-B-D02', scope: 'project', projectId: 'PRJ-B', kindLabel: '比較案の模式図（実解析画像ではない）',
     src: `${fig}B-D02.svg`,
-    alt: '左：従来支持の位置、右：支持位置変更案の位置。いずれも第2曲げで保持部を形成する際の支持位置を三角記号で示す。判断保留。',
+    alt: '側面。左：従来支持の位置、右：支持位置変更案の位置。第2曲げ（曲げ線1）で保持部を立ち上げる際の支持位置を三角記号で示す。ばね部は第1曲げ済み。判断保留。',
     viewBox: { width: 320, height: 200 },
     markers: [
-      { id: 'M-B-D02-HOLD1', partId: 'B-HOLD', x: 104, y: 74, label: '保持部（従来支持）' },
-      { id: 'M-B-D02-HOLD2', partId: 'B-HOLD', x: 264, y: 74, label: '保持部（支持位置変更）' },
+      { id: 'M-B-D02-HOLD1', partId: 'B-HOLD', x: 72, y: 130, label: '保持部（従来支持）' },
+      { id: 'M-B-D02-HOLD2', partId: 'B-HOLD', x: 232, y: 130, label: '保持部（支持位置変更）' },
     ],
     isSchematic: true,
   },
