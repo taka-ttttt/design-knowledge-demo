@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, MousePointerClick, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { StageGuidelines } from '@/features/knowledge/StageGuidelines';
 import { FigureView } from '@/components/FigureView';
 import {
   ConditionValue,
@@ -214,6 +215,8 @@ function StageFocus({ map, stageId, selection, onSelectStage, onSelectRisk, onSe
               {coverageText[stage.coverage]}。{stage.coverageNote} <EvidenceRefs refs={stage.coverageSourceRefs} />
             </p>
           </div>
+
+          <StageGuidelines stage={stage} />
         </div>
       </div>
     </PanelShell>

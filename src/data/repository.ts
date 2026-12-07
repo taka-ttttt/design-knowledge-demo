@@ -426,3 +426,9 @@ export function getRiskEvidenceStages(riskId: string): EvidenceStage[] {
 export function getProjectIssues(projectId: string): Issue[] {
   return dataset.issues.filter((i) => i.projectId === projectId);
 }
+
+/** トピックに関係する指針 */
+export function guidelinesForTopic(topicId: string): Guideline[] {
+  return guidelines.filter((g) => g.topicIds.includes(topicId));
+}
+

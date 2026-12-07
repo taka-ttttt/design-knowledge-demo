@@ -21,6 +21,7 @@ import {
 } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { RelatedKnowledge } from '@/features/knowledge/RelatedKnowledge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { getCondition, getIssue, getPart, getProject, getProjectRisks, getRisk, getStage } from '@/data/repository';
 import { certaintyLabel, eventKindLabel, hypothesisStatusLabel, outcomeLabel } from '@/domain/labels';
@@ -248,6 +249,13 @@ export function RiskDetailPage() {
             </div>
           </CardContent>
         </Card>
+      </section>
+
+      <section aria-labelledby="knowledge-h">
+        <H2 id="knowledge-h" lead="この検討の背景にある一般的な知識です。関連づけは手動で、因果の実証や指針への適合を意味しません。">
+          関連する基礎知識・確認観点
+        </H2>
+        <RelatedKnowledge issues={issues} />
       </section>
 
       <nav aria-label="リスク間の移動" className="flex flex-wrap justify-between gap-3 border-t pt-6">
