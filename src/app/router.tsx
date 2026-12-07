@@ -4,6 +4,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
 import { ProjectsPage } from '@/pages/ProjectsPage';
+import { IssueRedirect, RiskDetailPage } from '@/pages/RiskDetailPage';
 
 /*
  * ルーティング（仕様書 11.4）。初期ルートは案件一覧。
@@ -16,7 +17,8 @@ const routes: RouteObject[] = [
       { index: true, element: <Navigate to="/projects" replace /> },
       { path: 'projects', element: <ProjectsPage /> },
       { path: 'projects/:projectId', element: <ProjectDetailPage /> },
-      { path: 'issues/:issueId', element: <PlaceholderPage title="検討課題詳細" screen="S04/S05" phase="D2" /> },
+      { path: 'projects/:projectId/risks/:riskId', element: <RiskDetailPage /> },
+      { path: 'issues/:issueId', element: <IssueRedirect /> },
       { path: 'knowledge', element: <PlaceholderPage title="設計ナレッジ" screen="S08" phase="D2.5" /> },
       { path: 'knowledge/topics/:topicId', element: <PlaceholderPage title="トピック詳細" screen="S09" phase="D2.5" /> },
       { path: 'knowledge/guidelines/:guidelineId', element: <PlaceholderPage title="設計指針詳細" screen="S10" phase="D2.5" /> },

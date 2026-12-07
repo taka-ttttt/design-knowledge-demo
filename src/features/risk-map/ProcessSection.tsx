@@ -22,7 +22,6 @@ interface Props {
   onFilter: (f: RiskFilter) => void;
   onClear: () => void;
   onShowStage: () => void;
-  onOpenDecision: (issueId: string) => void;
 }
 
 /** 2. どう作るか：設計方針 → 工程の流れとリスク（マップ／一覧）→ 選択した対象の説明 */

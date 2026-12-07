@@ -14,7 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { getProjectIssues, getRiskMap, listProjects } from '@/data/repository';
 import { AboutSection } from '@/features/project/AboutSection';
-import { DecisionsSection } from '@/features/project/DecisionsSection';
+import { RisksSection } from '@/features/project/RisksSection';
 import { ReuseSection } from '@/features/project/ReuseSection';
 import { ProcessSection } from '@/features/risk-map/ProcessSection';
 import {
@@ -30,7 +30,7 @@ import {
 const chapters = [
   { id: 'about', label: 'この端子について' },
   { id: 'process', label: '工程とリスク' },
-  { id: 'decisions', label: '設計判断' },
+  { id: 'risks', label: 'リスクと設計判断' },
   { id: 'reuse', label: '次に使うとき' },
 ];
 
@@ -170,9 +170,8 @@ export function ProjectDetailPage() {
           onFilter={onFilter}
           onClear={onClear}
           onShowStage={() => update({ ...selection, riskId: undefined })}
-          onOpenDecision={(id) => scrollToId(`decision-${id}`)}
         />
-        <DecisionsSection issues={issues} onSelectRisk={onSelectRiskAndShow} />
+        <RisksSection map={map} />
         <ReuseSection project={project} issues={issues} />
       </div>
     </div>

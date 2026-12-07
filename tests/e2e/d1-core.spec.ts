@@ -65,8 +65,8 @@ test('T04 A-R01選択で着目工程とA-S03/A-S04への想定影響が強調さ
   await expect(page.getByTestId('risk-count')).toContainText('記録されたリスク 3件');
   const focus = page.getByTestId('risk-focus');
   await expect(focus).toContainText('抜き端部');
-  await expect(focus).toContainText('事前懸念');
   await expect(focus).toContainText('仮説');
+  await expect(focus).toContainText('採用：案B');
   // 工程から選んでも同じ強調になる
   await page.goto('/projects/PRJ-A?stage=A-S02');
   await page.getByTestId('stage-focus').getByRole('button', { name: /A-R01/ }).click();
@@ -97,13 +97,31 @@ test('T05 S01の懸念なし確認とS04の未記録を区別、フィルタ中�
   await expect(page).toHaveURL(/\/projects\/PRJ-A$/);
 });
 
-test('設計判断と流用時の確認事項が案件ページで読める', async ({ page }) => {
+test('リスクと設計判断：一覧は概要のみ、詳細ページで判断・検証・残りを読める', async ({ page }) => {
   await page.goto('/projects/PRJ-A');
-  await expect(page.locator('[data-issue-id]')).toHaveCount(3);
-  const i02 = page.locator('[data-issue-id="A-I02"]');
-  await expect(i02).toContainText('採用');
-  await expect(i02).toContainText('不採用');
-  await expect(i02).toContainText('E3 試作評価');
+  const cards = page.locator('[data-risk-card]');
+  await expect(cards).toHaveCount(3);
+  await expect(cards.first().getByRole('img')).toBeVisible();
+  // 一覧には判断の中身（比較案の詳細・検証）は出さない
+  await expect(page.locator('#risks')).not.toContainText('E3 試作評価');
+  await page.locator('[data-risk-card="A-R02"]').getByRole('link').click();
+  await expect(page).toHaveURL(/\/projects\/PRJ-A\/risks\/A-R02$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('曲げ部の局所変形・形状ばらつき');
+  const decision = page.locator('[data-issue-id="A-I02"]');
+  await expect(decision).toContainText('採用');
+  await expect(decision).toContainText('不採用');
+  await expect(decision).toContainText('E3 試作評価');
+  await expect(page.getByRole('heading', { name: '残っていること' })).toBeVisible();
+  // 工程マップへ戻ると同じリスクが選択されている
+  await page.getByRole('link', { name: '工程マップで見る' }).click();
+  await expect(page).toHaveURL(/risk=A-R02/);
+  await expect(page.locator('li[data-stage-id="A-S03"]')).toHaveAttribute('data-attention', 'true');
+});
+
+test('旧URL /issues/:id はリスク詳細へ転送し、流用時の確認事項は案件ページで読める', async ({ page }) => {
+  await page.goto('/issues/B-I02');
+  await expect(page).toHaveURL(/\/projects\/PRJ-B\/risks\/B-R02$/);
+  await page.goto('/projects/PRJ-A');
   await expect(page.locator('#reuse')).toContainText('この案件では：0.2 mm');
 });
 

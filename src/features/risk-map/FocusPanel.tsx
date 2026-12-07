@@ -1,21 +1,20 @@
 import { ArrowLeft, ArrowRight, MousePointerClick, X } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { FigureView } from '@/components/FigureView';
 import {
   ConditionValue,
   coverageSymbol,
   coverageText,
   EvidenceRefs,
-  ProgressBadge,
-  RecognitionBadge,
   recognitionSymbol,
-  ResidualBadge,
 } from '@/components/status';
 import { Button } from '@/components/ui/button';
-import { getIssue, getPart, getStage, getStageDetail, type RiskMapView } from '@/data/repository';
+import { getPart, getStage, getStageDetail, type RiskMapView } from '@/data/repository';
 import { certaintyLabel, operationTypeLabel } from '@/domain/labels';
 import type { Project, Risk } from '@/domain/types';
 import { cn } from '@/lib/utils';
+import { decisionHeadline } from '@/features/project/RisksSection';
 import type { Selection } from './selection';
 
 interface Props {
@@ -27,7 +26,6 @@ interface Props {
   onSelectPart: (partId: string) => void;
   onClear: () => void;
   onShowStage: () => void;
-  onOpenDecision: (issueId: string) => void;
 }
 
 /** マップの直下に1枚だけ出す説明。リスク選択時はリスクの筋道、工程選択時は工程の中身を示す */
@@ -39,16 +37,7 @@ export function FocusPanel(props: Props) {
   return (
     <div className="text-muted-foreground flex items-center gap-3 rounded-xl border border-dashed px-5 py-4 text-sm">
       <MousePointerClick className="size-5 shrink-0" aria-hidden="true" />
-      工程またはリスクを選ぶと、ここに説明が出ます。リスクは「何が起きうるか → なぜ気にしたか → どこに効くか → どう対処したか」の順に読めます。
-    </div>
-  );
-}
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-      <dt className="text-muted-foreground text-sm font-medium">{label}</dt>
-      <dd className="text-[15px]">{children}</dd>
+      工程またはリスクを選ぶと、ここに概要が出ます。リスクの理由・設計判断・検証の中身は、詳細ページで読めます。
     </div>
   );
 }
@@ -68,10 +57,9 @@ function PanelShell({ eyebrow, title, actions, children, testId }: { eyebrow: Re
   );
 }
 
-function RiskFocus({ project, risk, onClear, onShowStage, onOpenDecision, selection }: Props & { risk: Risk }) {
-  const attention = risk.attentionStageIds.map(getStage).filter(Boolean);
-  const requirements = project.background.requirements.filter((r) => r.riskIds.includes(risk.id));
+function RiskFocus({ project, risk, onClear, onShowStage, selection }: Props & { risk: Risk }) {
   const stage = selection.stageId ? getStage(selection.stageId) : undefined;
+  const attention = risk.attentionStageIds.map(getStage).filter(Boolean);
   return (
     <PanelShell
       testId="risk-focus"
@@ -90,78 +78,28 @@ function RiskFocus({ project, risk, onClear, onShowStage, onOpenDecision, select
         </>
       }
     >
-      <dl className="divide-y">
-        <Row label="何が起きうるか">
-          <p>{risk.phenomenon}</p>
-          <p className="text-muted-foreground mt-1 text-sm">対象部位：{risk.partIds.map((id) => getPart(id)?.label ?? id).join('、')}</p>
-        </Row>
-        <Row label="なぜ気にしたか">
-          <div className="mb-1.5">
-            <RecognitionBadge value={risk.recognition} />
-          </div>
-          <p>{risk.rationale}</p>
-          {requirements.length > 0 && (
-            <p className="text-muted-foreground mt-1 text-sm">
-              損なうおそれのある要求：{requirements.map((r) => r.item).join('、')}
-            </p>
-          )}
-          <EvidenceRefs refs={risk.sourceRefs} className="mt-1.5" />
-        </Row>
-        <Row label="どこで生まれ、どこに効くか">
-          <ol className="space-y-2">
-            {attention.map((s) => (
-              <li key={s!.id} className="flex gap-2">
-                <span className="bg-primary text-primary-foreground h-fit shrink-0 rounded px-1.5 text-xs leading-5 font-semibold">着目</span>
-                <span>
-                  工程{s!.order} {s!.name}
-                </span>
-              </li>
-            ))}
-            {risk.impactLinks.map((l) => {
-              const s = getStage(l.stageId);
-              return (
-                <li key={l.stageId} className="flex gap-2">
-                  <span className="border-primary text-primary h-fit shrink-0 rounded border border-dashed px-1.5 text-xs leading-[18px] font-semibold">
-                    影響先
-                  </span>
-                  <span>
-                    工程{s?.order} {s?.name}
-                    <span className="text-muted-foreground">（{certaintyLabel[l.certainty]}）</span>
-                    <span className="text-muted-foreground block text-sm">{l.explanation}</span>
-                  </span>
-                </li>
-              );
-            })}
-            {risk.impactLinks.length === 0 && <li className="text-muted-foreground text-sm">他工程への影響の記録はありません。</li>}
-          </ol>
-        </Row>
-        <Row label="どう対処したか">
-          <div className="mb-1.5">
-            <ProgressBadge value={risk.progress} />
-          </div>
-          {risk.issueIds.length === 0 ? (
-            <p className="text-muted-foreground text-sm">対応する検討課題の記録はありません。</p>
-          ) : (
-            <ul className="space-y-1">
-              {risk.issueIds.map((id) => (
-                <li key={id}>
-                  <Button variant="link" className="h-auto p-0 text-[15px] whitespace-normal" onClick={() => onOpenDecision(id)}>
-                    <span className="font-mono text-xs">{id}</span>
-                    {getIssue(id)?.title}
-                    <ArrowRight className="size-3.5" />
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Row>
-        <Row label="残っていること">
-          <div className="mb-1.5">
-            <ResidualBadge value={risk.residual.state} />
-          </div>
-          <p>{risk.residual.description}</p>
-        </Row>
-      </dl>
+      <div className="grid gap-4 py-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <dl className="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt className="text-muted-foreground">何が起きうるか</dt>
+          <dd className="text-[15px]">{risk.phenomenon}</dd>
+          <dt className="text-muted-foreground">着目した工程</dt>
+          <dd>{attention.map((s) => `工程${s!.order} ${s!.name}`).join('、')}</dd>
+          <dt className="text-muted-foreground">影響先</dt>
+          <dd>
+            {risk.impactLinks.length === 0
+              ? '記録なし'
+              : risk.impactLinks.map((l) => `工程${getStage(l.stageId)?.order} ${getStage(l.stageId)?.name}（${certaintyLabel[l.certainty]}）`).join('、')}
+          </dd>
+          <dt className="text-muted-foreground">設計判断</dt>
+          <dd>{decisionHeadline(risk)}</dd>
+        </dl>
+        <Button asChild>
+          <Link to={`/projects/${project.id}/risks/${risk.id}`}>
+            理由と検証の詳細を見る
+            <ArrowRight />
+          </Link>
+        </Button>
+      </div>
     </PanelShell>
   );
 }
