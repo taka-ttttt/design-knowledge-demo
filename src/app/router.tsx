@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createBrowserRouter, createHashRouter, Navigate, type RouteObject } from 'react-router-dom';
 import { Layout } from './Layout';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
@@ -9,7 +9,7 @@ import { ProjectsPage } from '../pages/ProjectsPage';
  * ルーティング（仕様書 11.4）。初期ルートは案件一覧。
  * 各画面は D1 以降で実装し、ここではルートのみ確定させる。
  */
-export const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
@@ -25,4 +25,7 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-]);
+];
+
+/** 共有プレビュー用ビルド（VITE_ROUTER=hash）ではハッシュルーティングにする。通常はパスルーティング。 */
+export const router = import.meta.env.VITE_ROUTER === 'hash' ? createHashRouter(routes) : createBrowserRouter(routes);

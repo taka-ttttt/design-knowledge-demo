@@ -72,3 +72,7 @@ docs/           開発記録・確認資料
 ## 開発状況
 
 フェーズごとの進捗と仕様からの変更点は [`docs/development-log.md`](docs/development-log.md) を参照してください。
+
+## クラウドでの確認用ビルド
+
+`npm run build:share` で `dist-share/` にハッシュルーティング・相対パスのビルドを出力する（Claudeのアーティファクトなど、サブパス配下の静的ホスティングで開くため）。

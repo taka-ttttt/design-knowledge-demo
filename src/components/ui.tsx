@@ -1,4 +1,5 @@
 /* 共通UI部品。状態は色だけでなく必ず記号・文言で示す（仕様書 10.1）。 */
+import { assetUrl } from '../app/assetUrl';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { getEvidence } from '../data/repository';
@@ -101,7 +102,7 @@ export function EvidenceRefLink({ evRef }: { evRef: EvidenceRef }) {
   return (
     <a
       className="evref"
-      href={`${view.evidence.contentPath}#${evRef.sectionId}`}
+      href={`${assetUrl(view.evidence.contentPath)}#${evRef.sectionId}`}
       target="_blank"
       rel="noreferrer"
       title={`${view.evidence.id} ${view.evidence.title}／${view.section?.title ?? ''}（架空資料・別タブで開く）`}

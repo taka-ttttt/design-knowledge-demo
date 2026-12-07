@@ -1,3 +1,4 @@
+import { assetUrl } from '../app/assetUrl';
 import { useState } from 'react';
 import type { Figure } from '../domain/types';
 import { getPart } from '../data/repository';
@@ -25,7 +26,7 @@ export function FigureView({ figure, highlightPartIds = [], selectedPartId, onSe
             {figure.alt}
           </div>
         ) : (
-          <img src={figure.src} alt={figure.alt} onError={() => setFailed(true)} loading="lazy" />
+          <img src={assetUrl(figure.src)} alt={figure.alt} onError={() => setFailed(true)} loading="lazy" />
         )}
         {figure.markers.map((m) => {
           const part = m.partId ? getPart(m.partId) : undefined;

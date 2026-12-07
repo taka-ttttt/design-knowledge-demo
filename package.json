@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:share": "tsc -b && VITE_ROUTER=hash vite build --base ./ --outDir dist-share",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",

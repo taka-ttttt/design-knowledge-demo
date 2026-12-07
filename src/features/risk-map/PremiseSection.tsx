@@ -16,9 +16,13 @@ const categoryOrder: ConditionCategory[] = ['product', 'material', 'production',
 /** S02-A 設計前提・設計意図。主要前提は常時表示し、詳細条件は展開して確認する */
 export function PremiseSection({ project, onSelectStage, onSelectRisk }: Props) {
   const storageKey = `premise-open:${project.id}`;
-  const [open, setOpen] = useState(() => sessionStorage.getItem(storageKey) === '1');
+  const [open, setOpen] = useState(() => readSession(storageKey) === '1');
   useEffect(() => {
-    sessionStorage.setItem(storageKey, open ? '1' : '0');
+    try {
+      sessionStorage.setItem(storageKey, open ? '1' : '0');
+    } catch {
+      /* 保存できない環境では開閉状態を保持しない */
+    }
   }, [open, storageKey]);
 
   const c = (key: string) => project.conditions.find((x) => x.key === key);
@@ -144,4 +148,12 @@ export function PremiseSection({ project, onSelectStage, onSelectRisk }: Props) 
       </details>
     </section>
   );
+}
+
+function readSession(key: string) {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
