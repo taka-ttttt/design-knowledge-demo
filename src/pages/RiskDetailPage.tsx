@@ -5,6 +5,7 @@ import { FigureView } from '@/components/FigureView';
 import {
   EvidenceRefs,
   EvidenceStageBadge,
+  Missing,
   ProgressBadge,
   RecognitionBadge,
   ResidualBadge,
@@ -20,6 +21,7 @@ import {
 } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { getCondition, getIssue, getPart, getProject, getProjectRisks, getRisk, getStage } from '@/data/repository';
 import { certaintyLabel, eventKindLabel, hypothesisStatusLabel, outcomeLabel } from '@/domain/labels';
 import type { Issue, Outcome } from '@/domain/types';
@@ -148,6 +150,14 @@ export function RiskDetailPage() {
             {requirements.length > 0 && (
               <p className="text-muted-foreground mt-1 text-sm">損なうおそれのある要求：{requirements.map((r) => r.item).join('、')}</p>
             )}
+            <Link
+              to={`/projects/${project.id}`}
+              state={{ scrollTo: 'about' }}
+              className="text-primary mt-1 inline-block text-sm underline-offset-4 hover:underline"
+              data-testid="premise-link"
+            >
+              この端子の目標形状と要求仕様を見る
+            </Link>
             <EvidenceRefs refs={risk.sourceRefs} className="mt-1.5" />
           </Row>
           <Row label="どこで生まれ、どこに効くか">
@@ -274,39 +284,19 @@ function DecisionBlock({ issue }: { issue: Issue }) {
       </H2>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div className="space-y-5">
-          <Card className="gap-4 py-5">
+          <Card className="gap-4 py-5" data-testid="alternatives">
             <CardHeader className="px-5">
               <h3 className="font-semibold">比べた案</h3>
             </CardHeader>
-            <CardContent className="space-y-3 px-5">
-              {issue.alternatives.length === 0 && (
-                <p className="text-muted-foreground text-sm">{issue.alternativesNote ?? '比較した案の記録はありません。'}</p>
+            <CardContent className="px-5">
+              {issue.alternatives.length === 0 ? (
+                <p className="text-sm">
+                  <Missing>記録なし</Missing> <span className="text-muted-foreground">{issue.alternativesNote ?? '比較した案の記録はありません。'}</span>
+                </p>
+              ) : (
+                <AlternativesTable issue={issue} />
               )}
-              {issue.alternatives.map((a) => (
-                <div key={a.id} className={a.outcome === 'adopted' ? 'border-primary/40 bg-accent/40 rounded-lg border p-4' : 'rounded-lg border p-4'}>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={outcomeVariant[a.outcome]}>{outcomeLabel[a.outcome]}</Badge>
-                    <span className="font-semibold">{a.name}</span>
-                  </div>
-                  <p className="text-muted-foreground mt-1 text-sm">{a.intent}</p>
-                  {(a.pros.length > 0 || a.cons.length > 0) && (
-                    <div className="mt-2 grid gap-3 text-sm sm:grid-cols-2">
-                      <ul className="space-y-0.5">
-                        {a.pros.map((p) => (
-                          <li key={p}>＋ {p}</li>
-                        ))}
-                      </ul>
-                      <ul className="space-y-0.5">
-                        {a.cons.map((c) => (
-                          <li key={c}>－ {c}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {a.decisionReason && <p className="text-muted-foreground mt-2 text-sm">理由：{a.decisionReason}</p>}
-                </div>
-              ))}
-              {issue.alternatives.length > 0 && issue.alternativesNote && <p className="text-muted-foreground text-xs">{issue.alternativesNote}</p>}
+              {issue.alternatives.length > 0 && issue.alternativesNote && <p className="text-muted-foreground mt-2 text-xs">{issue.alternativesNote}</p>}
             </CardContent>
           </Card>
 
@@ -346,6 +336,7 @@ function DecisionBlock({ issue }: { issue: Issue }) {
               {decision && decision.prioritized.length > 0 && (
                 <p className="text-muted-foreground text-sm">優先したこと：{decision.prioritized.join('、')}</p>
               )}
+              <p className="text-muted-foreground text-sm">判断時点：{decision?.date ?? '記録なし（順序のみ）'}</p>
               <p className="text-muted-foreground text-sm">なぜ重要か：{issue.importance}</p>
               <p className="text-muted-foreground text-sm">適用範囲：{issue.applicability}</p>
               {decision && <EvidenceRefs refs={decision.sourceRefs} />}
@@ -405,6 +396,68 @@ function DecisionBlock({ issue }: { issue: Issue }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/** 案比較の表。列＝案、行＝比較項目。採用案を明示しつつ不採用案も同じ形で示す */
+function AlternativesTable({ issue }: { issue: Issue }) {
+  const alts = issue.alternatives;
+  const evals = (ids: string[]) => issue.evaluations.filter((e) => ids.includes(e.id));
+  const rows: { label: string; render: (a: Issue['alternatives'][number]) => ReactNode }[] = [
+    { label: '狙い', render: (a) => a.intent },
+    {
+      label: '長所',
+      render: (a) => (a.pros.length ? <ul className="space-y-0.5">{a.pros.map((p) => <li key={p}>＋ {p}</li>)}</ul> : <Missing>記録なし</Missing>),
+    },
+    {
+      label: '短所',
+      render: (a) => (a.cons.length ? <ul className="space-y-0.5">{a.cons.map((c) => <li key={c}>－ {c}</li>)}</ul> : <Missing>記録なし</Missing>),
+    },
+    {
+      label: '評価',
+      render: (a) =>
+        evals(a.evaluationIds).length ? (
+          <div className="space-y-1">
+            {evals(a.evaluationIds).map((e) => (
+              <div key={e.id} className="flex flex-wrap items-center gap-1.5">
+                <EvidenceStageBadge value={e.evidenceStage} />
+                <span>{e.method}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <Missing>未評価</Missing>
+        ),
+    },
+    { label: '採否', render: (a) => <Badge variant={outcomeVariant[a.outcome]}>{outcomeLabel[a.outcome]}</Badge> },
+    { label: '採否の理由', render: (a) => a.decisionReason ?? <Missing>記録なし</Missing> },
+    { label: '出典', render: (a) => <EvidenceRefs refs={a.sourceRefs} /> },
+  ];
+  return (
+    <Table className="table-fixed">
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead className="w-24" />
+          {alts.map((a) => (
+            <TableHead key={a.id} className={a.outcome === 'adopted' ? 'bg-accent/60 text-foreground text-sm font-semibold whitespace-normal' : 'text-foreground text-sm font-semibold whitespace-normal'}>
+              {a.name}
+            </TableHead>
+          ))}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.label} className="hover:bg-transparent">
+            <TableCell className="text-muted-foreground text-xs font-medium">{row.label}</TableCell>
+            {alts.map((a) => (
+              <TableCell key={a.id} className={a.outcome === 'adopted' ? 'bg-accent/30 text-sm whitespace-normal' : 'text-sm whitespace-normal'}>
+                {row.render(a)}
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 }
 

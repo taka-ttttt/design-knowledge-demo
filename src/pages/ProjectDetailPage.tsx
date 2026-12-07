@@ -1,6 +1,6 @@
 import { GitCompareArrows } from 'lucide-react';
-import { useMemo } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo } from 'react';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -41,6 +41,13 @@ const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({
  * 設計者が他人の案件を理解する順番：①目的・目標形状・要求 → ②工程とリスク → ③設計判断 → ④流用時の確認。
  */
 export function ProjectDetailPage() {
+  // 他ページから章を指定して来た場合（state.scrollTo）、その章へ移動する。ハッシュルーティングと衝突しないよう # は使わない
+  const location = useLocation();
+  const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo;
+  useEffect(() => {
+    if (scrollTo) document.getElementById(scrollTo)?.scrollIntoView({ block: 'start' });
+  }, [scrollTo, location.key]);
+
   const { projectId = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const map = getRiskMap(projectId);

@@ -1,6 +1,6 @@
-import { ProgressBadge, RecognitionBadge, ResidualBadge } from '@/components/status';
+import { EvidenceStageBadge, Missing, ProgressBadge, RecognitionBadge, ResidualBadge } from '@/components/status';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { getPart, getStage, type RiskMapView } from '@/data/repository';
+import { getPart, getRiskEvidenceStages, getStage, type RiskMapView } from '@/data/repository';
 import { certaintyLabel } from '@/domain/labels';
 import { cn } from '@/lib/utils';
 import { matchesFilter, type Selection } from './selection';
@@ -16,6 +16,7 @@ export function RiskTable({ map, selection, onSelectRisk }: { map: RiskMapView; 
             <TableHead className="pl-4">リスク</TableHead>
             <TableHead>何が起きうるか</TableHead>
             <TableHead>着目 → 影響先</TableHead>
+            <TableHead>検証</TableHead>
             <TableHead>状態</TableHead>
           </TableRow>
         </TableHeader>
@@ -45,6 +46,15 @@ export function RiskTable({ map, selection, onSelectRisk }: { map: RiskMapView; 
               </TableCell>
               <TableCell>
                 <div className="flex flex-col items-start gap-1">
+                  {getRiskEvidenceStages(r.id).length === 0 ? (
+                    <Missing>根拠未確認</Missing>
+                  ) : (
+                    getRiskEvidenceStages(r.id).map((e) => <EvidenceStageBadge key={e} value={e} />)
+                  )}
+                </div>
+              </TableCell>
+              <TableCell>
+                <div className="flex flex-col items-start gap-1">
                   <RecognitionBadge value={r.recognition} />
                   <ProgressBadge value={r.progress} />
                   <ResidualBadge value={r.residual.state} />
@@ -54,7 +64,7 @@ export function RiskTable({ map, selection, onSelectRisk }: { map: RiskMapView; 
           ))}
           {rows.length === 0 && (
             <TableRow>
-              <TableCell colSpan={4} className="text-muted-foreground py-6 text-center">
+              <TableCell colSpan={5} className="text-muted-foreground py-6 text-center">
                 この絞り込みに該当するリスクはありません。
               </TableCell>
             </TableRow>

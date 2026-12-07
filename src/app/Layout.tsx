@@ -1,6 +1,7 @@
 import { type FormEvent } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
+import { EvidencePreviewProvider } from '@/components/EvidencePreview';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
@@ -20,6 +21,7 @@ export function Layout() {
     navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
   };
   return (
+    <EvidencePreviewProvider>
     <div className="flex min-h-svh flex-col">
       <header className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-40 border-b backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1360px] items-center gap-6 px-6">
@@ -61,5 +63,6 @@ export function Layout() {
       </footer>
       <ScrollRestoration />
     </div>
+    </EvidencePreviewProvider>
   );
 }

@@ -4,7 +4,7 @@
  */
 import type { ReactNode } from 'react';
 import { FileText } from 'lucide-react';
-import { assetUrl } from '@/app/assetUrl';
+import { useEvidencePreview } from '@/components/EvidencePreview';
 import { Badge } from '@/components/ui/badge';
 import { getEvidence } from '@/data/repository';
 import * as L from '@/domain/labels';
@@ -80,23 +80,24 @@ export function ConditionValue({ condition }: { condition: Condition }) {
   );
 }
 
-/** 根拠資料への参照（資料ID・節）。D2 で資料プレビュー（S05）に置き換える */
+/** 根拠資料への参照（資料ID・節）。押すと S05 根拠資料プレビューを開く */
 export function EvidenceRefLink({ evRef }: { evRef: EvidenceRef }) {
+  const preview = useEvidencePreview();
   const view = getEvidence(evRef);
   if (!view) return <Missing>根拠未確認</Missing>;
   const label = view.section?.pageLabel ?? view.section?.title ?? evRef.sectionId;
   return (
-    <a
-      href={`${assetUrl(view.evidence.contentPath)}#${evRef.sectionId}`}
-      target="_blank"
-      rel="noreferrer"
-      title={`${view.evidence.id} ${view.evidence.title}／${view.section?.title ?? ''}（架空資料）`}
-      className="text-muted-foreground hover:text-primary inline-flex items-center gap-1 text-xs whitespace-nowrap underline-offset-2 hover:underline"
+    <button
+      type="button"
+      data-evidence-ref={`${evRef.evidenceId}#${evRef.sectionId}`}
+      onClick={() => preview.open(evRef)}
+      title={`${view.evidence.id} ${view.evidence.title}／${view.section?.title ?? ''}（架空資料・プレビューを開く）`}
+      className="text-muted-foreground hover:text-primary focus-visible:ring-ring/50 inline-flex items-center gap-1 rounded-sm text-xs whitespace-nowrap underline-offset-2 outline-none hover:underline focus-visible:ring-[3px]"
     >
       <FileText className="size-3" aria-hidden="true" />
       <span className="font-mono">{view.evidence.id}</span>
       <span>{label}</span>
-    </a>
+    </button>
   );
 }
 
