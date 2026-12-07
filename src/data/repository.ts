@@ -7,6 +7,7 @@ import type {
   Evidence,
   EvidenceRef,
   EvidenceSection,
+  EvidenceStage,
   Figure,
   Guideline,
   ImpactLink,
@@ -413,3 +414,10 @@ export function getIssuesForRisk(riskId: string): Issue[] {
 }
 
 // searchAll / compareConditions は D3（横断活用）で実装する。
+
+/** リスクに紐づく課題の評価段階（重複なし・E番号順）。リスク単位の一律の信頼度ではなく、到達した評価の種類 */
+export function getRiskEvidenceStages(riskId: string): EvidenceStage[] {
+  const stagesFound = new Set<EvidenceStage>();
+  for (const i of getIssuesForRisk(riskId)) for (const e of i.evaluations) stagesFound.add(e.evidenceStage);
+  return [...stagesFound].sort();
+}
