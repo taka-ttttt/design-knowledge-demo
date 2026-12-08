@@ -17,6 +17,7 @@ import type {
   Stage,
   StageGuidelineLink,
   TopicIssueLink,
+  ProcessLayout,
 } from './types';
 
 export interface ValidationInput {
@@ -33,6 +34,7 @@ export interface ValidationInput {
   topicIssueLinks: readonly TopicIssueLink[];
   stageGuidelineLinks: readonly StageGuidelineLink[];
   dictionary: readonly DictionaryGroup[];
+  layouts?: readonly ProcessLayout[];
 }
 
 export interface AssetReader {
@@ -380,6 +382,21 @@ export function validateDataset(d: ValidationInput, assets?: AssetReader): strin
       if (terms.has(t)) err(`辞書: 語 ${t} が複数グループに重複`);
       terms.add(t);
     }
+  }
+
+  // ---- 金型の全体像 ----
+  for (const l of d.layouts ?? []) {
+    const ctx = `layout(${l.projectId})`;
+    if (!P.has(l.projectId)) err(`${ctx}: 案件が存在しない`);
+    for (const fid of [l.stripFigureId, l.dieFigureId]) {
+      const f = F.get(fid);
+      if (!f) err(`${ctx}: 図 ${fid} が存在しない`);
+      else if (f.projectId !== l.projectId) err(`${ctx}: 図 ${fid} が別案件のもの`);
+    }
+    const projStages = d.stages.filter((x) => x.projectId === l.projectId).sort((a, b) => a.order - b.order);
+    const ids = l.stations.map((x) => x.stageId);
+    if (ids.join() !== projStages.map((x) => x.id).join()) err(`${ctx}: 工程位置が案件の全工程（順序どおり）と一致しない`);
+    for (const st of l.stations) if (!S.has(st.stageId)) err(`${ctx}: 工程 ${st.stageId} が存在しない`);
   }
 
   return errors;

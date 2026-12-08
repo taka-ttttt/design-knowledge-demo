@@ -50,6 +50,31 @@ export const figures: Figure[] = [
     isSchematic: true,
   },
 
+  // ---- 全体像：ストリップレイアウト・金型レイアウト（架空・模式） ----
+  {
+    id: 'FIG-A-STRIP', scope: 'project', projectId: 'PRJ-A', kindLabel: 'ストリップレイアウト（平面・側面）',
+    src: `${fig}A-STRIP.svg`,
+    alt: '案件Aのストリップレイアウト。片側キャリアに端子が連結部でつながり、左から右へ送られる。工程1でパイロット穴、工程2で外形抜き、工程3で接触部を中間角度まで曲げ、工程4で最終角度に曲げ、工程5で連結部を切って製品を分離する。下段は各工程の側面形状。',
+    viewBox: { width: 780, height: 326 }, markers: [], isSchematic: true,
+  },
+  {
+    id: 'FIG-A-DIE', scope: 'project', projectId: 'PRJ-A', kindLabel: '金型レイアウト（平面・断面）',
+    src: `${fig}A-DIE.svg`,
+    alt: '案件Aの金型レイアウト。上段は下型の平面で、四隅のガイドポスト、ストックガイドの間に工程1〜5のダイ（穴抜き、外形抜き、予備曲げ、仕上げ曲げ、切離し）が並ぶ。下段は型が閉じた状態の断面で、上から上型ホルダ、パンチプレート、ストリッパ、材料、ダイプレート、下型ホルダ。工程2以降にパイロットがある。',
+    viewBox: { width: 780, height: 380 }, markers: [], isSchematic: true,
+  },
+  {
+    id: 'FIG-B-STRIP', scope: 'project', projectId: 'PRJ-B', kindLabel: 'ストリップレイアウト（平面・側面）',
+    src: `${fig}B-STRIP.svg`,
+    alt: '案件Bのストリップレイアウト。片側キャリアに端子がつながり、左から右へ送られる。工程1でパイロット穴と外形を同時に抜き、工程2で先端側のばね部を曲げ、工程3で保持部を立ち上げて段付き形状にし、工程4で製品を分離する。下段は各工程の側面形状。',
+    viewBox: { width: 780, height: 326 }, markers: [], isSchematic: true,
+  },
+  {
+    id: 'FIG-B-DIE', scope: 'project', projectId: 'PRJ-B', kindLabel: '金型レイアウト（平面・断面）',
+    src: `${fig}B-DIE.svg`,
+    alt: '案件Bの金型レイアウト。上段は下型の平面で、ガイドポストとストックガイドの間に工程1〜4のダイ（抜き、第1曲げ、第2曲げ、切離し）が並ぶ。下段は型が閉じた状態の断面。工程2以降にパイロットがある。',
+    viewBox: { width: 780, height: 380 }, markers: [], isSchematic: true,
+  },
   // ---- 目標形状図（代表寸法入り・架空） ----
   {
     id: 'FIG-A-TARGET', scope: 'project', projectId: 'PRJ-A', kindLabel: '目標形状図（代表寸法・架空）',

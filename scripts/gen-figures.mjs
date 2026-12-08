@@ -564,3 +564,173 @@ write(
     t(10, 214, '寸法単位 mm。曲げ順：曲げ線2（先端側）→ 曲げ線1。代表寸法のみ（公差の具体値は記録なし）', { size: 7.5, color: C.sub }),
   ].join('\n')),
 );
+
+// ---------- 全体像：ストリップレイアウト・金型レイアウト（viewBox 780 幅、架空・模式） ----------
+// 工程の中心 x は両図で共通にし、アプリ側で工程の強調表示を重ねる（src/data/fixtures/layouts.ts と一致させる）。
+const LS = 0.9; // 工程模式図の部品を縮小して並べる倍率
+const placePart = (cx, y0, body) => `<g transform="translate(${cx - 80 * LS},${y0 - 36 * LS}) scale(${LS})">${body}</g>`;
+
+const stripLayout = ({ id, title, pitch, stations, partFor, profileFor, note }) => {
+  const W = 780;
+  const top = 64; // ストリップ上端
+  const carY = top + (140 - 36) * LS; // キャリア上端
+  const carH = 28 * LS;
+  const x0 = 40, x1 = 760;
+  const first = stations[0].cx, cut = stations.find((s) => s.blank)?.cx ?? first;
+  const body = [
+    hatch,
+    arrowDefs,
+    dimDefs,
+    t(20, 22, title, { weight: 'bold', size: 12 }),
+    t(20, 40, '平面（ストリップ上面）', { size: 9, color: C.sub }),
+    // 工程の区切りと名称
+    ...stations.map((s, i) => [
+      i > 0 ? line(s.cx - pitch / 2, 46, s.cx - pitch / 2, 302, { color: '#e2e8f0', w: 1, dash: '2 3' }) : '',
+      t(s.cx, 58, `工程${i + 1} ${s.name}`, { size: 9.5, anchor: 'middle', weight: 'bold' }),
+    ].join('')),
+    // 外形抜きまでは素材が残る
+    rect(x0, top, cut - pitch / 2 - x0, carY - top, { fill: C.fill, stroke: 'none' }),
+    line(x0, top, cut - pitch / 2, top),
+    line(cut - pitch / 2, top, x1, top, { color: '#cbd5e1', w: 1, dash: '4 3' }),
+    // キャリアとパイロット穴
+    rect(x0, carY, x1 - x0, carH, { fill: C.fill2 }),
+    ...stations.map((s) => circle(s.cx - pitch / 2 + 14, carY + carH / 2, 4.5)),
+    circle(x1 - 6, carY + carH / 2, 4.5),
+    t(x0 + 2, carY + carH + 11, 'キャリア（パイロット穴で送り位置を決める）', { size: 8, color: C.sub }),
+    // 各工程の製品形状
+    ...stations.map((s, i) => partFor(i, s.cx, top)),
+    // 送り方向・ピッチ
+    arrow(x0, 214, x0 + 60, 214, { w: 1.5 }),
+    t(x0 + 66, 217, '送り方向', { size: 8.5 }),
+    dim(stations[2].cx, 206, stations[3].cx, 206, 'ピッチ（寸法の記録なし）', (stations[2].cx + stations[3].cx) / 2, 200),
+    // 側面
+    t(20, 240, '側面（各工程での形状）', { size: 9, color: C.sub }),
+    line(x0, 280, x1, 280, { color: C.fill2, w: 3 }),
+    ...stations.map((s, i) => profileFor(i, s.cx, 280)),
+    t(20, 318, note, { size: 8, color: C.sub }),
+  ].join('\n');
+  write(id, svg(W, 326, title, body));
+};
+
+const dieLayout = ({ id, title, pitch, stations, note }) => {
+  const W = 780;
+  const plates = { ux0: 20, ux1: 760 };
+  const body = [
+    arrowDefs,
+    t(20, 22, title, { weight: 'bold', size: 12 }),
+    // ---- 平面（下型） ----
+    t(20, 40, '平面（下型を上から見る）', { size: 9, color: C.sub }),
+    rect(plates.ux0, 48, plates.ux1 - plates.ux0, 140, { fill: '#ffffff' }),
+    ...[[34, 62], [746, 62], [34, 174], [746, 174]].map(([x, y]) => circle(x, y, 11, { fill: C.fill2 })),
+    t(34, 94, 'ガイド', { size: 7, color: C.sub, anchor: 'middle' }),
+    t(34, 103, 'ポスト', { size: 7, color: C.sub, anchor: 'middle' }),
+    rect(56, 76, 668, 5, { fill: C.fill2 }),
+    rect(56, 155, 668, 5, { fill: C.fill2 }),
+    t(724, 72, 'ストックガイド', { size: 7, color: C.sub, anchor: 'end' }),
+    line(56, 118, 724, 118, { color: '#94a3b8', w: 1, dash: '6 4' }),
+    ...stations.map((s, i) => [
+      rect(s.cx - pitch / 2 + 18, 86, pitch - 36, 64, { fill: C.fill, rx: 2 }),
+      t(s.cx + 6, 110, s.die, { size: 8.5, anchor: 'middle' }),
+      t(s.cx + 6, 124, `工程${i + 1}`, { size: 8, anchor: 'middle', color: C.sub }),
+      s.pilot ? circle(s.cx - pitch / 2 + 14, 140, 4, { fill: '#ffffff', stroke: C.accent }) : '',
+    ].join('')),
+    t(80, 182, '○ 青：パイロット（送り位置の位置決め）', { size: 7.5, color: C.accent }),
+    arrow(560, 180, 620, 180, { w: 1.5 }),
+    t(626, 183, '送り方向', { size: 8 }),
+    // ---- 断面（正面） ----
+    t(20, 212, '断面（正面・型が閉じた状態）', { size: 9, color: C.sub }),
+    rect(plates.ux0, 220, 740, 18, { fill: C.fill2 }),
+    t(36, 233, '上型ホルダ', { size: 8 }),
+    rect(plates.ux0, 238, 740, 16, { fill: C.fill }),
+    t(36, 250, 'パンチプレート', { size: 8 }),
+    rect(plates.ux0, 266, 740, 14, { fill: C.fill }),
+    t(36, 277, 'ストリッパ', { size: 8 }),
+    rect(plates.ux0, 281, 740, 3, { fill: C.line, stroke: 'none' }),
+    t(36, 293, '材料（ストリップ）', { size: 7.5, color: C.sub }),
+    rect(plates.ux0, 296, 740, 20, { fill: C.fill }),
+    t(36, 310, 'ダイプレート', { size: 8 }),
+    rect(plates.ux0, 316, 740, 18, { fill: C.fill2 }),
+    t(36, 329, '下型ホルダ', { size: 8 }),
+    rect(22, 220, 8, 114, { fill: '#ffffff', stroke: C.sub }),
+    rect(750, 220, 8, 114, { fill: '#ffffff', stroke: C.sub }),
+    ...stations.map((s) => {
+      const parts = [];
+      if (s.pilot) parts.push(rect(s.cx - pitch / 2 + 12, 254, 4, 30, { fill: '#ffffff', stroke: C.accent }));
+      if (s.punch === 'pierce') {
+        parts.push(rect(s.cx - 4, 254, 8, 27, { fill: C.fill2 }));
+        parts.push(rect(s.cx - 4, 296, 8, 20, { fill: '#ffffff', stroke: C.sub }));
+      } else if (s.punch === 'blank') {
+        parts.push(rect(s.cx - 24, 254, 48, 27, { fill: C.fill2 }));
+        parts.push(rect(s.cx - 24, 296, 48, 20, { fill: '#ffffff', stroke: C.sub }));
+        if (s.withPierce) parts.push(rect(s.cx - pitch / 2 + 26, 254, 7, 27, { fill: C.fill2 }));
+      } else if (s.punch === 'prebend') {
+        parts.push(`<polygon points="${s.cx - 14},254 ${s.cx + 14},254 ${s.cx + 14},272 ${s.cx},281 ${s.cx - 14},281" fill="${C.fill2}" stroke="${C.line}" stroke-width="1.2"/>`);
+        parts.push(`<polygon points="${s.cx},296 ${s.cx + 22},296 ${s.cx + 22},316 ${s.cx},316" fill="${C.fill}" stroke="${C.accent}" stroke-width="1.2"/>`);
+      } else if (s.punch === 'bend') {
+        parts.push(rect(s.cx - 6, 254, 14, 27, { fill: C.fill2 }));
+        parts.push(rect(s.cx + 8, 296, 18, 20, { fill: C.fill, stroke: C.accent }));
+      } else if (s.punch === 'cut') {
+        parts.push(rect(s.cx - 16, 254, 32, 27, { fill: C.fill2 }));
+        parts.push(rect(s.cx - 16, 296, 32, 20, { fill: '#ffffff', stroke: C.sub }));
+        parts.push(arrow(s.cx, 336, s.cx, 354, { color: C.warn }));
+        parts.push(t(s.cx + 6, 352, '製品の排出', { size: 7.5, color: C.warn }));
+      }
+      return parts.join('');
+    }),
+    t(20, 372, note, { size: 8, color: C.sub }),
+  ].join('\n');
+  write(id, svg(W, 380, title, body));
+};
+
+const flatP = (cx, y) => poly([[cx - 32, y - 4], [cx + 24, y - 4]], { w: 3.5 });
+const NOTE = '※架空・模式図。実寸・実際の金型構造を示さない。工程の並びは工程マップと同じ。外形抜き以降、製品部とキャリア以外の素材は除去される。';
+
+const A_ST = [
+  { cx: 130, name: 'パイロット穴抜き', die: '穴抜きダイ', punch: 'pierce' },
+  { cx: 270, name: '外形抜き', die: '外形抜きダイ', punch: 'blank', blank: true, pilot: true },
+  { cx: 410, name: '予備曲げ', die: '予備曲げダイ', punch: 'prebend', pilot: true },
+  { cx: 550, name: '仕上げ曲げ', die: '仕上げ曲げダイ', punch: 'bend', pilot: true },
+  { cx: 690, name: '切離し', die: '切離しダイ', punch: 'cut', pilot: true },
+];
+stripLayout({
+  id: 'A-STRIP', title: '案件A ストリップレイアウト（架空・模式）', pitch: 140, stations: A_ST, note: NOTE,
+  partFor: (i, cx, top) => {
+    if (i === 0) return t(cx, top + 50, '（素材のまま）', { size: 8, color: C.sub, anchor: 'middle' });
+    const contact = [40, 40, 60, 80, 80][i];
+    const p = placePart(cx, top, aOutline(contact, { bridgeCut: i === 4 }));
+    return i === 4
+      ? `<g opacity="0.45">${p}</g>` + arrow(cx + 34, top + 70, cx + 34, top + 34, { color: C.warn }) + (cx + 95 < 780 ? t(cx + 40, top + 40, '製品として分離', { size: 7.5, color: C.warn }) : t(cx + 30, top + 24, '製品として分離', { size: 7.5, color: C.warn, anchor: 'end' }))
+      : p;
+  },
+  profileFor: (i, cx, y) => {
+    if (i <= 1) return flatP(cx, y) + t(cx, y + 16, '平ら', { size: 8, color: C.sub, anchor: 'middle' });
+    if (i === 2) return poly([[cx - 32, y - 4], [cx + 2, y - 4], [cx + 22, y - 26]], { w: 3.5 }) + t(cx, y + 16, '中間角度', { size: 8, color: C.sub, anchor: 'middle' });
+    if (i === 3) return poly([[cx - 32, y - 4], [cx + 2, y - 4], [cx + 2, y - 34]], { w: 3.5 }) + t(cx, y + 16, '最終角度', { size: 8, color: C.sub, anchor: 'middle' });
+    return poly([[cx - 22, y - 16], [cx + 12, y - 16], [cx + 12, y - 46]], { w: 3.5, color: '#94a3b8' }) + t(cx, y + 16, '分離', { size: 8, color: C.sub, anchor: 'middle' });
+  },
+});
+dieLayout({ id: 'A-DIE', title: '案件A 金型レイアウト（架空・模式）', pitch: 140, stations: A_ST, note: NOTE });
+
+const B_ST = [
+  { cx: 165, name: 'パイロット穴・外形抜き', die: '抜きダイ', punch: 'blank', withPierce: true, blank: true },
+  { cx: 330, name: '第1曲げ', die: '第1曲げダイ', punch: 'prebend', pilot: true },
+  { cx: 495, name: '第2曲げ', die: '第2曲げダイ', punch: 'bend', pilot: true },
+  { cx: 660, name: '切離し', die: '切離しダイ', punch: 'cut', pilot: true },
+];
+stripLayout({
+  id: 'B-STRIP', title: '案件B ストリップレイアウト（架空・模式）', pitch: 165, stations: B_ST, note: NOTE,
+  partFor: (i, cx, top) => {
+    const mode = ['flat', 'first', 'second', 'second'][i];
+    const p = placePart(cx, top, bOutline(mode, { bridgeCut: i === 3 }));
+    return i === 3
+      ? `<g opacity="0.45">${p}</g>` + arrow(cx + 34, top + 70, cx + 34, top + 34, { color: C.warn }) + (cx + 95 < 780 ? t(cx + 40, top + 40, '製品として分離', { size: 7.5, color: C.warn }) : t(cx + 30, top + 24, '製品として分離', { size: 7.5, color: C.warn, anchor: 'end' }))
+      : p;
+  },
+  profileFor: (i, cx, y) => {
+    if (i === 0) return flatP(cx, y) + t(cx, y + 16, '平ら', { size: 8, color: C.sub, anchor: 'middle' });
+    if (i === 1) return poly([[cx - 32, y - 4], [cx + 6, y - 4], [cx + 18, y - 4], [cx + 28, y + 8]], { w: 3.5 }) + t(cx, y + 20, 'ばね部を曲げ', { size: 8, color: C.sub, anchor: 'middle' });
+    if (i === 2) return poly([[cx - 32, y - 4], [cx - 6, y - 4], [cx + 8, y - 24], [cx + 30, y - 24]], { w: 3.5 }) + t(cx, y + 16, '段付き形状', { size: 8, color: C.sub, anchor: 'middle' });
+    return poly([[cx - 22, y - 16], [cx - 2, y - 16], [cx + 12, y - 36], [cx + 34, y - 36]], { w: 3.5, color: '#94a3b8' }) + t(cx, y + 16, '分離', { size: 8, color: C.sub, anchor: 'middle' });
+  },
+});
+dieLayout({ id: 'B-DIE', title: '案件B 金型レイアウト（架空・模式）', pitch: 165, stations: B_ST, note: NOTE });

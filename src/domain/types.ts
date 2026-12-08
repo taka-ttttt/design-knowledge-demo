@@ -388,3 +388,15 @@ export interface DictionaryGroup {
   /** 展開語（代表語を含む）。完全同義とは限らず、検索拡張として扱う */
   terms: string[];
 }
+
+/** 金型の全体像（ストリップレイアウト・金型レイアウト）。図上の工程位置は viewBox の x 座標 */
+export interface ProcessLayout {
+  projectId: string;
+  stripFigureId: string;
+  dieFigureId: string;
+  /** 図上の1工程分の幅（viewBox 単位） */
+  pitch: number;
+  stations: { stageId: string; cx: number }[];
+  /** レイアウトの要点（架空） */
+  notes: { label: string; value: string }[];
+}

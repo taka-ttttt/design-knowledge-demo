@@ -26,6 +26,7 @@ import { evidence } from './fixtures/evidence';
 import { figures } from './fixtures/figures';
 import { issues } from './fixtures/issues';
 import { categories, guidelines, stageGuidelineLinks, topicIssueLinks, topics } from './fixtures/knowledge';
+import { layouts } from './fixtures/layouts';
 import { parts, projects, stages } from './fixtures/projects';
 import { risks } from './fixtures/risks';
 
@@ -44,6 +45,7 @@ export const dataset = {
   topicIssueLinks,
   stageGuidelineLinks,
   dictionary,
+  layouts,
 } as const;
 export type Dataset = typeof dataset;
 
@@ -432,3 +434,13 @@ export function guidelinesForTopic(topicId: string): Guideline[] {
   return guidelines.filter((g) => g.topicIds.includes(topicId));
 }
 
+
+/** 金型の全体像（ストリップレイアウト・金型レイアウト） */
+export function getProcessLayout(projectId: string) {
+  const layout = layouts.find((l) => l.projectId === projectId);
+  if (!layout) return undefined;
+  const strip = getFigure(layout.stripFigureId);
+  const die = getFigure(layout.dieFigureId);
+  if (!strip || !die) return undefined;
+  return { layout, strip, die };
+}

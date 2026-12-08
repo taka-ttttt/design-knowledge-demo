@@ -5,6 +5,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { getStage, type RiskMapView } from '@/data/repository';
 import type { Project } from '@/domain/types';
 import { SectionHeading } from '@/features/project/SectionHeading';
+import { DieOverview } from './DieOverview';
 import { FocusPanel } from './FocusPanel';
 import { RiskMap } from './RiskMap';
 import { RiskTable } from './RiskTable';
@@ -61,6 +62,8 @@ export function ProcessSection(props: Props) {
         </ul>
       </div>
 
+      <DieOverview projectId={project.id} selection={selection} onSelectStage={props.onSelectStage} />
+
       <Tabs value={view} onValueChange={(v) => onView(v as 'map' | 'list')}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <TabsList>
@@ -94,13 +97,14 @@ export function ProcessSection(props: Props) {
           </div>
         </div>
         <p className="text-muted-foreground mt-1 text-xs">
-          ◇ 事前に懸念したリスク　◆ 実際に起きて記録されたリスク　点線 ＝ 他工程からの影響（リスクを選ぶと矢印で表示）
+          ◇ 事前に懸念したリスク　◆ 実際に起きて記録されたリスク
+          {view === 'map' && '　点線 ＝ 他工程からの影響（リスクを選ぶと矢印で表示）'}
         </p>
         <TabsContent value="map" className="mt-1">
           <RiskMap map={map} selection={selection} onSelectStage={props.onSelectStage} onSelectRisk={props.onSelectRisk} />
         </TabsContent>
         <TabsContent value="list" className="mt-3">
-          <RiskTable map={map} selection={selection} onSelectRisk={props.onSelectRisk} />
+          <RiskTable map={map} selection={selection} />
         </TabsContent>
       </Tabs>
 
@@ -108,9 +112,12 @@ export function ProcessSection(props: Props) {
         <p className="text-muted-foreground mt-3 text-sm">工程横断のリスク：{map.projectRisks.map((r) => `${r.id} ${r.title}`).join('、')}</p>
       )}
 
-      <div className="mt-4">
-        <FocusPanel {...props} />
-      </div>
+      {/* 一覧では各行から詳細へ直接移るため、選択内容の説明パネルはマップ表示のときだけ出す */}
+      {view === 'map' && (
+        <div className="mt-4">
+          <FocusPanel {...props} />
+        </div>
+      )}
     </section>
   );
 }

@@ -2,12 +2,15 @@ import { EvidenceStageBadge, Missing, ProgressBadge, RecognitionBadge, ResidualB
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { getPart, getRiskEvidenceStages, getStage, type RiskMapView } from '@/data/repository';
 import { certaintyLabel } from '@/domain/labels';
-import { cn } from '@/lib/utils';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import { matchesFilter, type Selection } from './selection';
 
-/** リスク一覧（表）。マップと同じ選択状態・絞り込みを共有する */
-export function RiskTable({ map, selection, onSelectRisk }: { map: RiskMapView; selection: Selection; onSelectRisk: (id: string) => void }) {
+/** リスク一覧（表）。絞り込みはマップと共有。各行から直接リスク詳細（設計判断）へ移る */
+export function RiskTable({ map, selection }: { map: RiskMapView; selection: Selection }) {
   const rows = map.risks.filter((r) => matchesFilter(r, selection.filter));
+  const detail = (riskId: string) => `/projects/${map.project.id}/risks/${riskId}`;
   return (
     <div className="bg-card rounded-xl border" data-testid="risk-table">
       <Table>
@@ -18,21 +21,19 @@ export function RiskTable({ map, selection, onSelectRisk }: { map: RiskMapView; 
             <TableHead>着目 → 影響先</TableHead>
             <TableHead>検証</TableHead>
             <TableHead>状態</TableHead>
+            <TableHead className="pr-4">
+              <span className="sr-only">詳細</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.map((r) => (
-            <TableRow
-              key={r.id}
-              data-state={selection.riskId === r.id ? 'selected' : undefined}
-              className={cn('cursor-pointer', selection.riskId === r.id && 'bg-accent/70')}
-              onClick={() => onSelectRisk(r.id)}
-            >
-              <TableCell className="w-[26%] pl-4">
-                <button type="button" className="text-left" onClick={(e) => (e.stopPropagation(), onSelectRisk(r.id))}>
-                  <span className="text-muted-foreground block font-mono text-xs">{r.id}</span>
-                  <span className="font-semibold">{r.title}</span>
-                </button>
+            <TableRow key={r.id} data-risk-row={r.id}>
+              <TableCell className="w-[24%] pl-4">
+                <span className="text-muted-foreground block font-mono text-xs">{r.id}</span>
+                <Link to={detail(r.id)} className="font-semibold underline-offset-4 hover:underline">
+                  {r.title}
+                </Link>
                 <span className="text-muted-foreground block text-xs">{r.partIds.map((id) => getPart(id)?.label ?? id).join('、')}</span>
               </TableCell>
               <TableCell className="text-sm">{r.phenomenon}</TableCell>
@@ -60,11 +61,19 @@ export function RiskTable({ map, selection, onSelectRisk }: { map: RiskMapView; 
                   <ResidualBadge value={r.residual.state} />
                 </div>
               </TableCell>
+              <TableCell className="pr-4 text-right">
+                <Button asChild size="sm" variant="outline">
+                  <Link to={detail(r.id)} data-testid="risk-detail-link">
+                    詳細を見る
+                    <ArrowRight />
+                  </Link>
+                </Button>
+              </TableCell>
             </TableRow>
           ))}
           {rows.length === 0 && (
             <TableRow>
-              <TableCell colSpan={5} className="text-muted-foreground py-6 text-center">
+              <TableCell colSpan={6} className="text-muted-foreground py-6 text-center">
                 この絞り込みに該当するリスクはありません。
               </TableCell>
             </TableRow>

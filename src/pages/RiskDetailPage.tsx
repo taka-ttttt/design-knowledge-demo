@@ -21,10 +21,11 @@ import {
 } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { RiskProcessStrip } from '@/features/risk-map/RiskProcessStrip';
 import { RelatedKnowledge } from '@/features/knowledge/RelatedKnowledge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { getCondition, getIssue, getPart, getProject, getProjectRisks, getRisk, getStage } from '@/data/repository';
-import { certaintyLabel, eventKindLabel, hypothesisStatusLabel, outcomeLabel } from '@/domain/labels';
+import { getCondition, getIssue, getPart, getProject, getProjectRisks, getRisk } from '@/data/repository';
+import { eventKindLabel, hypothesisStatusLabel, outcomeLabel } from '@/domain/labels';
 import type { Issue, Outcome } from '@/domain/types';
 import { riskThumbnail } from '@/features/project/RisksSection';
 
@@ -161,40 +162,14 @@ export function RiskDetailPage() {
             </Link>
             <EvidenceRefs refs={risk.sourceRefs} className="mt-1.5" />
           </Row>
-          <Row label="どこで生まれ、どこに効くか">
-            <ul className="space-y-2">
-              {risk.attentionStageIds.map((id) => {
-                const s = getStage(id);
-                return (
-                  <li key={id} className="flex gap-2">
-                    <span className="bg-primary text-primary-foreground h-fit shrink-0 rounded px-1.5 text-xs leading-5 font-semibold">着目</span>
-                    <Link to={`/projects/${project.id}?stage=${id}`} className="hover:text-primary underline-offset-2 hover:underline">
-                      工程{s?.order} {s?.name}
-                    </Link>
-                  </li>
-                );
-              })}
-              {risk.impactLinks.map((l) => {
-                const s = getStage(l.stageId);
-                return (
-                  <li key={l.stageId} className="flex gap-2">
-                    <span className="border-primary text-primary h-fit shrink-0 rounded border border-dashed px-1.5 text-xs leading-[18px] font-semibold">
-                      影響先
-                    </span>
-                    <span>
-                      <Link to={`/projects/${project.id}?stage=${l.stageId}`} className="hover:text-primary underline-offset-2 hover:underline">
-                        工程{s?.order} {s?.name}
-                      </Link>
-                      <span className="text-muted-foreground">（{certaintyLabel[l.certainty]}）</span>
-                      <span className="text-muted-foreground block text-sm">{l.explanation}</span>
-                    </span>
-                  </li>
-                );
-              })}
-              {risk.impactLinks.length === 0 && <li className="text-muted-foreground text-sm">他工程への影響の記録はありません。</li>}
-            </ul>
-          </Row>
         </dl>
+      </section>
+
+      <section aria-labelledby="where-h">
+        <H2 id="where-h" lead="枠が太い工程で着目し、点線の工程に影響しうると考えた。工程を押すと工程マップで開きます。">
+          工程のどこで生まれ、どこに効くか
+        </H2>
+        <RiskProcessStrip risk={risk} />
       </section>
 
       {/* 設計判断 */}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" role="img" aria-label="案件A 金型レイアウト（架空・模式）">
+<title>案件A 金型レイアウト（架空・模式）</title>
+<rect x="0" y="0" width="780" height="380" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<text x="20" y="22" font-size="12" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-weight="bold">案件A 金型レイアウト（架空・模式）</text>
+<text x="20" y="40" font-size="9" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">平面（下型を上から見る）</text>
+<rect x="20" y="48" width="740" height="140" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<circle cx="34" cy="62" r="11" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<circle cx="746" cy="62" r="11" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<circle cx="34" cy="174" r="11" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<circle cx="746" cy="174" r="11" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<text x="34" y="94" font-size="7" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">ガイド</text>
+<text x="34" y="103" font-size="7" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">ポスト</text>
+<rect x="56" y="76" width="668" height="5" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<rect x="56" y="155" width="668" height="5" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<text x="724" y="72" font-size="7" fill="#64748b" text-anchor="end" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">ストックガイド</text>
+<line x1="56" y1="118" x2="724" y2="118" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6 4" stroke-linecap="round"/>
+<rect x="78" y="86" width="104" height="64" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" rx="2"/><text x="136" y="110" font-size="8.5" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">穴抜きダイ</text><text x="136" y="124" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">工程1</text>
+<rect x="218" y="86" width="104" height="64" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" rx="2"/><text x="276" y="110" font-size="8.5" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">外形抜きダイ</text><text x="276" y="124" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">工程2</text><circle cx="214" cy="140" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="358" y="86" width="104" height="64" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" rx="2"/><text x="416" y="110" font-size="8.5" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">予備曲げダイ</text><text x="416" y="124" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">工程3</text><circle cx="354" cy="140" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="498" y="86" width="104" height="64" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" rx="2"/><text x="556" y="110" font-size="8.5" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">仕上げ曲げダイ</text><text x="556" y="124" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">工程4</text><circle cx="494" cy="140" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="638" y="86" width="104" height="64" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" rx="2"/><text x="696" y="110" font-size="8.5" fill="#1e293b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">切離しダイ</text><text x="696" y="124" font-size="8" fill="#64748b" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">工程5</text><circle cx="634" cy="140" r="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="80" y="182" font-size="7.5" fill="#2563eb" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">○ 青：パイロット（送り位置の位置決め）</text>
+<line x1="560" y1="180" x2="620" y2="180" stroke="#334155" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="626" y="183" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">送り方向</text>
+<text x="20" y="212" font-size="9" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">断面（正面・型が閉じた状態）</text>
+<rect x="20" y="220" width="740" height="18" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<text x="36" y="233" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">上型ホルダ</text>
+<rect x="20" y="238" width="740" height="16" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<text x="36" y="250" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">パンチプレート</text>
+<rect x="20" y="266" width="740" height="14" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<text x="36" y="277" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">ストリッパ</text>
+<rect x="20" y="281" width="740" height="3" fill="#334155" stroke="none" stroke-width="1.2"/>
+<text x="36" y="293" font-size="7.5" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">材料（ストリップ）</text>
+<rect x="20" y="296" width="740" height="20" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+<text x="36" y="310" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">ダイプレート</text>
+<rect x="20" y="316" width="740" height="18" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<text x="36" y="329" font-size="8" fill="#1e293b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">下型ホルダ</text>
+<rect x="22" y="220" width="8" height="114" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<rect x="750" y="220" width="8" height="114" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<rect x="126" y="254" width="8" height="27" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/><rect x="126" y="296" width="8" height="20" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<rect x="212" y="254" width="4" height="30" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><rect x="246" y="254" width="48" height="27" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/><rect x="246" y="296" width="48" height="20" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+<rect x="352" y="254" width="4" height="30" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><polygon points="396,254 424,254 424,272 410,281 396,281" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/><polygon points="410,296 432,296 432,316 410,316" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="492" y="254" width="4" height="30" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><rect x="544" y="254" width="14" height="27" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/><rect x="558" y="296" width="18" height="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+<rect x="632" y="254" width="4" height="30" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/><rect x="674" y="254" width="32" height="27" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/><rect x="674" y="296" width="32" height="20" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/><line x1="690" y1="336" x2="690" y2="354" stroke="#b45309" stroke-width="1.2" marker-end="url(#ah)"/><text x="696" y="352" font-size="7.5" fill="#b45309" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">製品の排出</text>
+<text x="20" y="372" font-size="8" fill="#64748b" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">※架空・模式図。実寸・実際の金型構造を示さない。工程の並びは工程マップと同じ。外形抜き以降、製品部とキャリア以外の素材は除去される。</text>
+</svg>
